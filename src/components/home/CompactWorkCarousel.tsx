@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { heroShot } from "@/lib/projects";
 import ArrowUpRight from "@/components/ArrowUpRight";
 import Reveal from "@/components/Reveal";
 import CompactSectionHeader from "@/components/work/CompactSectionHeader";
@@ -17,6 +19,7 @@ type CompactWorkCarouselProps = {
 function CompactCard({ project }: { project: Project }) {
   const href = project.url ?? `/work#project-${project.id}`;
   const external = Boolean(project.url);
+  const shot = heroShot(project);
 
   return (
     <Link
@@ -25,7 +28,11 @@ function CompactCard({ project }: { project: Project }) {
       className="compact-carousel-card"
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
     >
+      <div className="compact-carousel-card__image">
+        {shot && <Image src={shot.src} alt="" width={shot.width} height={shot.height} sizes="(min-width: 768px) 260px, 75vw" />}
+      </div>
       <div className="compact-carousel-card__head">
+        <span className="compact-carousel-domain">{project.domain.split("·")[0]}</span>
         <span className="compact-carousel-year">{project.year}</span>
       </div>
 

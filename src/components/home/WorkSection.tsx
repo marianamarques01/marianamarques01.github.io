@@ -67,11 +67,11 @@ function ProjectCard({
                 <p className="pcompany">{project.domain}</p>
                 <h3 className="pname">{project.title}</h3>
                 <p className="pyear">
-                  {project.year} · {project.role}
+                  {[project.year, project.role].filter(Boolean).join(" · ")}
                 </p>
               </div>
 
-              <p className="pcard-summary">{project.description}</p>
+              <p className="pcard-summary">{project.thesis}</p>
             </div>
 
             <div className="pcard-vis">
@@ -89,6 +89,14 @@ function ProjectCard({
                   />
                   <div className="pcard-img-overlay" />
                 </>
+              )}
+              {!shot && (
+                <div className="pcard-placeholder" aria-hidden="true">
+                  <span className="pcard-placeholder__mark">S<span>·</span></span>
+                  <span className="pcard-placeholder__title">{project.title}</span>
+                  <span className="pcard-placeholder__line" />
+                  <span className="pcard-placeholder__meta">{project.domain}</span>
+                </div>
               )}
               <CardArrow />
             </div>

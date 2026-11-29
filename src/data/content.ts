@@ -17,7 +17,7 @@ export const site = {
   instagram: "https://www.instagram.com/mrqsp",
   availability: "Open to remote roles",
   cv: {
-    href: "/work/CV_Mariana_Marques_2026.docx",
+    href: "/work/Mariana_Marques_Full_Stack_Resume_EN.pdf",
     label: "Download CV",
   },
 };
@@ -124,6 +124,8 @@ export type ProjectShot = {
 
 export type Project = {
   id:
+    | "miniconsole"
+    | "speak"
     | "avaliza"
     | "reppub"
     | "broto"
@@ -131,6 +133,7 @@ export type Project = {
     | "collectycard"
     | "superenge"
     | "fumec"
+    | "fumec-criativa"
     | "liderban"
     | "link"
     | "cineclube"
@@ -146,7 +149,7 @@ export type Project = {
   description: string;
   stack: string[];
   evidence: string[];
-  metric: ProjectMetric;
+  metric?: ProjectMetric;
   /** real product screenshots — proof of execution */
   shots?: ProjectShot[];
   url?: string;
@@ -160,9 +163,46 @@ export const projects: { intro: string; items: Project[] } = {
     "Selected projects across SaaS, EdTech, PropTech, and institutional sites — with stack, scope, and what shipped.",
   items: [
     {
+      id: "miniconsole",
+      featured: true,
+      title: "Mini Console",
+      domain: "Embedded systems · Personal project",
+      year: "",
+      role: "Software & hardware development",
+      thesis: "An ESP32 mini console built as a gift, with games, audio, a camera, and a web control panel.",
+      description: "Originally built as a birthday gift for my girlfriend, the mini console reached more than 1.8 million people after she shared a video on TikTok. For our anniversary, I built an upgraded version combining embedded software, hardware, and interfaces.",
+      stack: ["C++", "ESP32", "Wi-Fi", "Bluetooth"],
+      evidence: [
+        "More games and a larger, higher-resolution display",
+        "Audio system and integrated rechargeable battery",
+        "Camera with a web-based photobooth",
+        "Web panel for configuration and management",
+        "Future exploration: GPS, maps, and navigation",
+      ],
+      shots: [{ src: "/work/miniconsole.jpg", alt: "ESP32 mini console with speakers, camera, and a blue games interface on its display.", width: 1448, height: 1086, kind: "hero" }],
+      url: "https://lnkd.in/d3qK-vV5",
+    },
+    {
+      id: "speak",
+      featured: true,
+      title: "Speak, Líder",
+      domain: "Learning · Communication",
+      year: "",
+      role: "",
+      thesis: "A web and mobile learning platform for developing communication skills in leaders and teams.",
+      description: "Speak, Líder brings together learning management, audio practice, and mentor support. Participants follow development plans with lessons, reflections, and exercises, while mentors and administrators organize learning tracks and monitor progress.",
+      stack: ["React Native", "Expo", "Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Node.js"],
+      evidence: [
+        "Communication assessment with recommendations based on responses",
+        "Learning plans, audio practice, and mentor review",
+        "Audio processing designed for transcription and indicators of pace, long pauses, repetition, and filler words",
+        "Administration for organizations, participants, tracks, and plans; private audio storage",
+        "Web and mobile features implemented; AI integration and remote environments depend on environment infrastructure",
+      ],
+    },
+    {
       id: "avaliza",
       featured: true,
-      metric: { value: "14", label: "integrated operational modules" },
       title: "Avaliza 2.0",
       domain: "PropTech · Fintech · Multi-tenant SaaS",
       year: "2026",
@@ -213,7 +253,6 @@ export const projects: { intro: string; items: Project[] } = {
     {
       id: "broto",
       featured: true,
-      metric: { value: "~20", label: "Deno Edge Functions" },
       title: "Broto",
       domain: "EdTech · B2B2C",
       year: "2024",
@@ -323,6 +362,31 @@ export const projects: { intro: string; items: Project[] } = {
       repo: "https://github.com/marianamarques01/superenge",
     },
     {
+      id: "fumec-criativa",
+      metric: { value: "2", label: "creative programs" },
+      title: "FUMEC Criativa",
+      domain: "Higher education · Creative portfolio",
+      year: "",
+      role: "Web development",
+      thesis: "A creative showcase for FUMEC's Computer Graphics and Game Design programs.",
+      description:
+        "A website bringing together student work from FUMEC's Computer Graphics and Game Design programs, with a public showcase and an administrative area.",
+      stack: [],
+      evidence: [
+        "Student work in computer graphics and game design",
+        "Dedicated sections for projects, games, blog, and extension activities",
+        "Administrative area",
+      ],
+      shots: [{
+        src: "/work/fumec-criativa.jpg",
+        alt: "FUMEC Criativa homepage with a space-themed illustration and student project previews.",
+        width: 1800,
+        height: 1025,
+        kind: "hero",
+      }],
+      url: "https://fumec-criativa.vercel.app/",
+    },
+    {
       id: "fumec",
       hidden: true,
       metric: { value: "5", label: "MEC course rating surfaced" },
@@ -428,7 +492,6 @@ export const projects: { intro: string; items: Project[] } = {
     {
       id: "desenvolve",
       featured: true,
-      metric: { value: "1200+", label: "hours of recorded coursework" },
       title: "Projeto Desenvolve",
       domain: "GovTech · EdTech LMS",
       year: "2024",
@@ -471,7 +534,6 @@ export const projects: { intro: string; items: Project[] } = {
     {
       id: "reppub",
       featured: true,
-      metric: { value: "8", label: "compatibility dimensions in matching" },
       title: "Reppub",
       domain: "PropTech · B2B2C",
       year: "2024",
@@ -497,10 +559,10 @@ export const projects: { intro: string; items: Project[] } = {
       ],
       shots: [
         {
-          src: "/work/capa_reppub.png",
-          alt: "Reppub on a laptop: shared-housing matching dashboard with compatibility-scored groups and candidate profiles.",
-          width: 1920,
-          height: 1080,
+          src: "/work/reppub-app.jpg",
+          alt: "Reppub app screens showing housing filters, a match, and a listing.",
+          width: 1672,
+          height: 941,
           kind: "hero",
         },
       ],
@@ -508,7 +570,6 @@ export const projects: { intro: string; items: Project[] } = {
     {
       id: "collectycard",
       featured: true,
-      metric: { value: "3", label: "platforms shipped from one Expo codebase" },
       title: "CollectyCard",
       domain: "Social commerce · K-pop marketplace",
       year: "2025",
@@ -634,7 +695,7 @@ export const about = {
   eyebrow: "Mariana Marques — Product Engineer",
   title: "I design the screen. I build what makes it true.",
   paragraphs: [
-    "Product engineer with full-stack execution and a frontend focus. I specialize in accessible, user-centered interfaces integrated with REST APIs and relational databases — and in carrying product intent from discovery to production without losing it at the handoff.",
+    "Full-stack developer since 2022, working on web applications, API integrations, and enterprise systems from solution design to production. I lead frontend architecture and development, with contributions to the backend.",
     "Growing experience in applied AI engineering — LLM API integration, RAG pipelines, and agent-oriented architectures — developed while building Broto, an adaptive learning platform powered by AI. I work in agile environments with designers and backend engineers across educational, industrial, and corporate products.",
   ],
   cta: "Selected work ↓",
@@ -747,24 +808,24 @@ export const trajectory = {
   steps: [
     {
       org: "Avaliza",
-      role: "Lead Frontend Engineer · UI/UX Design · Backend support as needed",
-      period: "2026 – Present",
+      role: "Full-stack Development & Front-end Technical Leadership",
+      period: "",
       shift:
-        "PEC TEC → Avaliza. Lead frontend on a multi-tenant rental-guarantee SaaS — 14 operational modules, Liza AI, BFF to Django, and modules from AP to legal exoneration.",
+        "Initially assigned through PEC TEC, then hired directly. Led frontend architecture and development for Avaliza 2.0, with backend contributions across credit, delinquency, and legal workflows.",
     },
     {
       org: "Afilio",
       role: "Front-end Developer",
-      period: "Mar 2026 – Present",
+      period: "Temporary project completed in 2026",
       shift:
         "Vue.js, Quasar, and TypeScript interfaces from Figma prototypes; REST API integration; authentication, security, and role-based access control.",
     },
     {
       org: "PEC TEC",
-      role: "Full-stack Developer & UI/UX Designer",
-      period: "Apr 2025 – Feb 2026",
+      role: "Full-stack Development & Front-end Technical Leadership",
+      period: "Started in 2025",
       shift:
-        "Digital systems for virtual learning environments and management platforms; web apps for startups with a focus on usability, accessibility, and visual consistency.",
+        "Refactored a management system and developed educational platforms with AI features. Led the architecture and frontend structure of an LMS built from scratch.",
     },
     {
       org: "Vale",
@@ -797,7 +858,7 @@ export const education = {
       degree: "Bachelor's in Computer Science",
       institution: "Universidade FUMEC",
       location: "Belo Horizonte, Brazil",
-      period: "Expected Dec 2026",
+      period: "Expected Dec 2026 · Full scholarship for first place in the entrance examination",
     },
     {
       degree: "Technical Course in Informatics",
@@ -820,6 +881,8 @@ export const certifications = {
 };
 
 export const work = {
+  videoLabel: "Watch video",
+  visitLabel: "Visit site",
   kicker: "Selected products / 2023—2025",
   roleLabel: "My role",
   yearLabel: "Year",
@@ -831,7 +894,7 @@ export const work = {
   summaryNote: "Shipped product / project record",
   systemNote: "System model / working logic",
   landingKicker: "Institutional sites, internal tools, and personal projects",
-  landingTitle: "Fast-moving work outside the product stack.",
+  landingTitle: "More projects, ideas and experiments.",
   prevLabel: "Previous",
   nextLabel: "Next",
 };

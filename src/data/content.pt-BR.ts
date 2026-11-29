@@ -20,7 +20,7 @@ export const site = {
   instagram: "https://www.instagram.com/mrqsp",
   availability: "Disponível para vagas remotas",
   cv: {
-    href: "/work/CV_Mariana_Marques_2026.docx",
+    href: "/work/Curriculo_Mariana_Marques_Full_Stack.pdf",
     label: "Baixar CV",
   },
 };
@@ -109,6 +109,32 @@ type ProjectTranslation = {
 };
 
 const projectTranslations: Record<Project["id"], ProjectTranslation> = {
+  miniconsole: {
+    role: "Desenvolvimento de software e hardware",
+    thesis: "Miniconsole com ESP32 criado como presente, com jogos, áudio, câmera e painel web.",
+    description: "Criado como presente de aniversário para minha namorada, o miniconsole alcançou mais de 1,8 milhão de pessoas depois que ela compartilhou um vídeo no TikTok. Para nosso aniversário de namoro, desenvolvi uma versão aprimorada que reúne software embarcado, hardware e interfaces.",
+    evidence: [
+      "Mais jogos e display maior, com resolução melhor",
+      "Sistema de áudio e bateria recarregável integrada",
+      "Câmera com cabine de fotos web",
+      "Painel web para configuração e gerenciamento",
+      "Para o futuro: GPS, mapas e navegação",
+    ],
+    metricLabel: "",
+  },
+  speak: {
+    role: "",
+    thesis: "Plataforma web e mobile de aprendizagem e desenvolvimento da comunicação de líderes e equipes.",
+    description: "O Speak, Líder integra recursos de LMS, práticas em áudio e acompanhamento por mentoras. Participantes seguem planos de desenvolvimento com aulas, reflexões e exercícios, enquanto mentoras e administradores organizam trilhas e acompanham o progresso.",
+    evidence: [
+      "Raio-X de comunicação com recomendações conforme as respostas",
+      "Planos de aprendizagem, práticas em áudio e acompanhamento por mentoras",
+      "Fluxo de áudio preparado para transcrição e indicadores de ritmo, pausas longas, repetições e palavras de apoio",
+      "Administração de empresas, participantes, trilhas e planos, com armazenamento privado dos áudios",
+      "Funcionalidades web e mobile implementadas; integração de IA e ambientes remotos dependem da infraestrutura de cada ambiente",
+    ],
+    metricLabel: "",
+  },
   avaliza: {
     role: "Engenheira Frontend Líder · UI/UX Design · Apoio em backend quando necessário",
     thesis:
@@ -121,7 +147,7 @@ const projectTranslations: Record<Project["id"], ProjectTranslation> = {
       "Motor de crédito híbrido, SLAs no fluxo, portais públicos do inquilino",
       "589+ componentes · Vitest · sandbox e fallbacks tipados",
     ],
-    metricLabel: "módulos operacionais integrados",
+    metricLabel: "",
   },
   reppub: {
     role: "Product Design + Engenharia Full-stack",
@@ -147,7 +173,7 @@ const projectTranslations: Record<Project["id"], ProjectTranslation> = {
       "Domínio via BKT, revisão via FSRS e chat de IA contextual",
       "Isolamento de tenant em nível de linha em 26 migrations",
     ],
-    metricLabel: "Deno Edge Functions",
+    metricLabel: "",
   },
   spacesense: {
     role: "Engenheira de Produto (solo)",
@@ -174,6 +200,18 @@ const projectTranslations: Record<Project["id"], ProjectTranslation> = {
       "Paleta e tipografia corporativas travadas",
     ],
     metricLabel: "exportação HTML pronta para colar",
+  },
+  "fumec-criativa": {
+    role: "Desenvolvimento web",
+    thesis: "Uma vitrine criativa para os cursos de Computação Gráfica e Design de Jogos da FUMEC.",
+    description:
+      "Site que reúne trabalhos de estudantes de Computação Gráfica e Design de Jogos da FUMEC, com uma vitrine pública e área administrativa.",
+    evidence: [
+      "Trabalhos de estudantes de computação gráfica e design de jogos",
+      "Seções para projetos, jogos, blog e atividades de extensão",
+      "Área administrativa",
+    ],
+    metricLabel: "cursos criativos",
   },
   fumec: {
     role: "Desenvolvedora Frontend (solo)",
@@ -223,7 +261,7 @@ const projectTranslations: Record<Project["id"], ProjectTranslation> = {
       "Rede interna de conexão a vagas em empresas parceiras",
       "Expansão multi-cidade, com onboarding de prefeituras turma a turma",
     ],
-    metricLabel: "horas de aulas gravadas",
+    metricLabel: "",
   },
   collectycard: {
     role: "Engenheira de Produto (solo)",
@@ -236,7 +274,7 @@ const projectTranslations: Record<Project["id"], ProjectTranslation> = {
       "Chat e notificações em tempo real via Supabase Realtime",
       "Cadastro em etapas com busca de CEP via ViaCEP e exportação de dados (LGPD)",
     ],
-    metricLabel: "plataformas a partir de uma única base Expo",
+    metricLabel: "",
   },
   vinilvivo: {
     role: "Desenvolvedora Frontend (solo)",
@@ -290,7 +328,7 @@ export const projects: { intro: string; items: Project[] } = {
       thesis: t.thesis,
       description: t.description,
       evidence: t.evidence,
-      metric: { ...project.metric, label: t.metricLabel },
+      metric: project.metric ? { ...project.metric, label: t.metricLabel } : undefined,
     };
   }),
 };
@@ -301,7 +339,7 @@ export const about = {
   eyebrow: "Mariana Marques — Engenheira de Produto",
   title: "Eu desenho a tela. Eu construo o que a torna verdadeira.",
   paragraphs: [
-    "Engenheira de produto com execução full stack e forte foco em frontend. Especializada em interfaces acessíveis, centradas no usuário, e integradas a APIs REST e bancos de dados relacionais — levando a intenção do produto da descoberta à produção sem perdê-la no handoff.",
+    "Desenvolvedora full stack desde 2022, com experiência em aplicações web, integração com APIs e sistemas corporativos, da definição da solução à produção. Atuo na liderança da arquitetura e do desenvolvimento front-end, com contribuições no back-end.",
     "Experiência crescente em engenharia de IA aplicada — integração de LLMs via API, pipelines de RAG e arquiteturas orientadas a agentes — desenvolvida na construção da Broto, plataforma de aprendizagem adaptativa com IA. Atuação em ambientes ágeis, colaboração com designers e engenheiros backend, e experiência em produtos educacionais, industriais e corporativos.",
   ],
   cta: "Projetos selecionados ↓",
@@ -414,24 +452,24 @@ export const trajectory = {
   steps: [
     {
       org: "Avaliza",
-      role: "Engenheira Frontend Líder",
-      period: "2026 – Atual",
+      role: "Desenvolvimento Full Stack e Liderança Técnica Front-end",
+      period: "",
       shift:
-        "PEC TEC → Avaliza. Frontend líder em SaaS multi-tenant de garantia locatícia — 14 módulos operacionais, IA Liza, BFF para Django e entregas de contas a pagar a exoneração jurídica.",
+        "Atuação inicialmente pela PEC TEC, seguida de contratação direta. Liderança da arquitetura e desenvolvimento do front-end do Avaliza 2.0, com contribuições no back-end em fluxos de crédito, inadimplência e jurídico.",
     },
     {
       org: "Afilio",
       role: "Desenvolvedora Front-end",
-      period: "Mar 2026 – Atual",
+      period: "Projeto temporário concluído em 2026",
       shift:
         "Interfaces em Vue.js, Quasar e TypeScript a partir de protótipos no Figma; integração com APIs REST; autenticação, segurança e controle de acesso por perfis.",
     },
     {
       org: "PEC TEC",
-      role: "Desenvolvedora Full-stack & UI/UX Designer",
-      period: "Abr 2025 – Fev 2026",
+      role: "Desenvolvimento Full Stack e Liderança Técnica Front-end",
+      period: "Início em 2025",
       shift:
-        "Sistemas digitais para ambientes virtuais de aprendizagem e plataformas de gestão; aplicações web para startups com foco em usabilidade, acessibilidade e consistência visual.",
+        "Refatoração de sistema de gestão e desenvolvimento de plataformas educacionais com recursos de IA. Liderança da arquitetura e estruturação do front-end de um LMS criado do zero.",
     },
     {
       org: "Vale",
@@ -464,7 +502,7 @@ export const education = {
       degree: "Bacharelado em Ciência da Computação",
       institution: "Universidade FUMEC",
       location: "Belo Horizonte, Brasil",
-      period: "Previsão de conclusão: Dez 2026",
+      period: "Previsão: dez. 2026 · Bolsa integral pelo 1º lugar no vestibular",
     },
     {
       degree: "Curso Técnico em Informática",
@@ -487,6 +525,8 @@ export const certifications = {
 };
 
 export const work = {
+  videoLabel: "Ver vídeo",
+  visitLabel: "Visitar site",
   kicker: "Produtos selecionados / 2023—2025",
   roleLabel: "Função",
   yearLabel: "Ano",
@@ -498,7 +538,7 @@ export const work = {
   summaryNote: "Produto entregue / registro do projeto",
   systemNote: "Modelo do sistema / lógica de funcionamento",
   landingKicker: "Sites institucionais, ferramentas internas e projetos pessoais",
-  landingTitle: "Trabalho ágil fora do stack principal de produto.",
+  landingTitle: "Mais projetos, ideias e experimentos.",
   prevLabel: "Anterior",
   nextLabel: "Próximo",
 };

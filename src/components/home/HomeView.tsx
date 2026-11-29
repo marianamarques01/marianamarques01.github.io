@@ -8,14 +8,16 @@ import AboutSection from "@/components/home/AboutSection";
 import ContactSection from "@/components/home/ContactSection";
 import ProofBar from "@/components/home/ProofBar";
 import WorkSection from "@/components/home/WorkSection";
+import HeroDrawing from "@/components/home/HeroDrawing";
 import { useContent } from "@/lib/language";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function HomeView() {
   const { hero, nav, site } = useContent();
-  const reduced = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion();
   const [heroReady, setHeroReady] = useState(false);
+  const reduced = heroReady && prefersReducedMotion;
   const [firstName, ...lastParts] = site.name.split(" ");
   const lastName = lastParts.join(" ");
 
@@ -23,12 +25,6 @@ export default function HomeView() {
     document.documentElement.classList.add("home-snap");
     return () => document.documentElement.classList.remove("home-snap");
   }, []);
-
-  useEffect(() => {
-    if (reduced) setHeroReady(true);
-  }, [reduced]);
-
-  const showHero = heroReady || reduced;
 
   return (
     <>
@@ -49,7 +45,7 @@ export default function HomeView() {
                   <motion.span
                     className="hero-name-line"
                     initial={{ y: "110%" }}
-                    animate={showHero ? { y: 0 } : { y: "110%" }}
+                    animate={heroReady ? { y: 0 } : { y: "110%" }}
                     transition={{ duration: 0.75, delay: 0.05, ease: EASE }}
                   >
                     {firstName}
@@ -63,7 +59,7 @@ export default function HomeView() {
                   <motion.span
                     className="hero-name-line"
                     initial={{ y: "110%" }}
-                    animate={showHero ? { y: 0 } : { y: "110%" }}
+                    animate={heroReady ? { y: 0 } : { y: "110%" }}
                     transition={{ duration: 0.75, delay: 0.14, ease: EASE }}
                   >
                     {lastName}
@@ -87,7 +83,7 @@ export default function HomeView() {
                 <motion.p
                   className="hero-role"
                   initial={{ opacity: 0, y: 16 }}
-                  animate={showHero ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                  animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
                   transition={{ duration: 0.6, delay: 0.28, ease: EASE }}
                 >
                   {site.role} · {site.location}
@@ -95,7 +91,7 @@ export default function HomeView() {
                 <motion.p
                   className="hero-inquiry"
                   initial={{ opacity: 0, y: 16 }}
-                  animate={showHero ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                  animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
                   transition={{ duration: 0.6, delay: 0.38, ease: EASE }}
                 >
                   {hero.inquiry}
@@ -104,7 +100,7 @@ export default function HomeView() {
                   href={`mailto:${site.email}`}
                   className="hero-email link-slide"
                   initial={{ opacity: 0, y: 16 }}
-                  animate={showHero ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                  animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
                   transition={{ duration: 0.6, delay: 0.48, ease: EASE }}
                 >
                   {site.email}
@@ -112,6 +108,7 @@ export default function HomeView() {
               </>
             )}
           </div>
+          <HeroDrawing ready={heroReady} />
         </section>
 
         <ProofBar />

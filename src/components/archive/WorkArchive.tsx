@@ -61,11 +61,17 @@ function FeaturedCase({
         <div className="case__grid">
           <div className="case__main">
             <p className="case__meta">
-              {project.domain} · {project.year}
+              {[project.domain, project.year].filter(Boolean).join(" · ")}
             </p>
             <h2 className="case__title">{project.title}</h2>
             <p className="case__lead">{project.thesis}</p>
             <p className="case__body">{project.description}</p>
+
+            {project.url && (
+              <a href={project.url} target="_blank" rel="noreferrer" className="dvd-more-link">
+                {project.id === "miniconsole" ? work.videoLabel : work.visitLabel} ↗
+              </a>
+            )}
 
             <ul className="case__points">
               {project.evidence.map((item) => (
@@ -76,20 +82,26 @@ function FeaturedCase({
 
           <aside className="case__aside" aria-label={project.title}>
             <dl className="case__facts">
-              <div>
-                <dt>{work.roleLabel}</dt>
-                <dd>{project.role}</dd>
-              </div>
-              <div>
-                <dt>{work.stackLabel}</dt>
-                <dd>{project.stack.join(", ")}</dd>
-              </div>
+              {project.role && (
+                <div>
+                  <dt>{work.roleLabel}</dt>
+                  <dd>{project.role}</dd>
+                </div>
+              )}
+              {project.stack.length > 0 && (
+                <div>
+                  <dt>{work.stackLabel}</dt>
+                  <dd>{project.stack.join(", ")}</dd>
+                </div>
+              )}
             </dl>
 
-            <p className="case__stat">
-              <span>{project.metric.value}</span>
-              {project.metric.label}
-            </p>
+            {project.metric && (
+              <p className="case__stat">
+                <span>{project.metric.value}</span>
+                {project.metric.label}
+              </p>
+            )}
           </aside>
         </div>
       </Reveal>
