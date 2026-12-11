@@ -122,6 +122,15 @@ export type ProjectShot = {
   kind: "hero" | "detail";
 };
 
+export type ProjectVideo = {
+  src: string;
+  poster: string;
+  /** accessible description of what the recording shows */
+  label: string;
+  width: number;
+  height: number;
+};
+
 export type Project = {
   id:
     | "miniconsole"
@@ -140,7 +149,8 @@ export type Project = {
     | "desenvolve"
     | "vinilvivo"
     | "sacha"
-    | "sws";
+    | "sws"
+    | "sws-prospeccao";
   title: string;
   domain: string;
   year: string;
@@ -148,10 +158,14 @@ export type Project = {
   thesis: string;
   description: string;
   stack: string[];
+  /** optional heading above the evidence list */
+  evidenceLabel?: string;
   evidence: string[];
   metric?: ProjectMetric;
   /** real product screenshots — proof of execution */
   shots?: ProjectShot[];
+  /** screen recording shown above the shots in the case */
+  video?: ProjectVideo;
   url?: string;
   repo?: string;
   featured?: boolean;
@@ -163,6 +177,64 @@ export const projects: { intro: string; items: Project[] } = {
     "Selected projects across SaaS, EdTech, PropTech, and institutional sites — with stack, scope, and what shipped.",
   items: [
     {
+      id: "avaliza",
+      featured: true,
+      title: "Avaliza 2.0",
+      domain: "PropTech · Fintech · B2B SaaS",
+      year: "2026",
+      role: "Frontend Lead · Full-Stack Developer · UI/UX Design",
+      thesis:
+        "Rental-guarantee platform connecting internal teams, real-estate agencies, and tenants.",
+      description:
+        "A multi-tenant platform supporting credit analysis, guarantee activation, contracts, customer support, delinquency, legal operations, finance, and renewals.\n\nAs a full-stack developer and frontend lead, I helped define the frontend architecture and translated complex business rules into workflows for different user groups. I worked directly with stakeholders to clarify requirements, design interfaces, and deliver features across the rental-guarantee lifecycle.",
+      stack: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Python",
+        "Django REST Framework",
+        "PostgreSQL",
+      ],
+      evidenceLabel: "My contributions",
+      evidence: [
+        "Shaped the frontend architecture using Next.js, TypeScript, and a Backend for Frontend layer integrating with Django REST APIs.",
+        "Built role-based interfaces and workflows for internal teams, real-estate agencies, and tenants.",
+        "Delivered features for guarantee activation, support tickets, accounts payable, delinquency, and legal operations.",
+        "Designed reusable UI components and handled validation, permissions, and API integration across connected workflows.",
+      ],
+      shots: [
+        {
+          src: "/work/capa_avaliza.png",
+          alt: "Avaliza on a laptop: portfolio dashboard with Liza AI prioritization, contract stats, and a prioritized work queue.",
+          width: 1555,
+          height: 1037,
+          kind: "hero",
+        },
+        {
+          src: "/work/avaliza-tarefas.webp",
+          alt: "Avaliza delinquency tasks: Liza recommends the next step above a board of pending tasks grouped by due date.",
+          width: 2000,
+          height: 1250,
+          kind: "detail",
+        },
+        {
+          src: "/work/avaliza-contratos.webp",
+          alt: "Avaliza contracts list: Liza flags the top-priority contract above portfolio stats, filters, and a contracts table.",
+          width: 2000,
+          height: 1250,
+          kind: "detail",
+        },
+      ],
+      video: {
+        src: "/work/avaliza-demo.mp4",
+        poster: "/work/avaliza-demo-poster.jpg",
+        label: "Screen recording of the Avaliza website: hero, stats, and the Liza assistant prompt while scrolling through the page.",
+        width: 1600,
+        height: 936,
+      },
+    },
+    {
       id: "miniconsole",
       featured: true,
       title: "Mini Console",
@@ -172,6 +244,7 @@ export const projects: { intro: string; items: Project[] } = {
       thesis: "An ESP32 mini console built as a gift, with games, audio, a camera, and a web control panel.",
       description: "Originally built as a birthday gift for my girlfriend, the mini console reached more than 1.8 million people after she shared a video on TikTok. For our anniversary, I built an upgraded version combining embedded software, hardware, and interfaces.",
       stack: ["C++", "ESP32", "Wi-Fi", "Bluetooth"],
+      evidenceLabel: "Highlights",
       evidence: [
         "More games and a larger, higher-resolution display",
         "Audio system and integrated rechargeable battery",
@@ -186,67 +259,28 @@ export const projects: { intro: string; items: Project[] } = {
       id: "speak",
       featured: true,
       title: "Speak, Líder",
-      domain: "Learning · Communication",
+      domain: "Learning · Communication · Web + Mobile",
       year: "",
-      role: "",
-      thesis: "A web and mobile learning platform for developing communication skills in leaders and teams.",
-      description: "Speak, Líder brings together learning management, audio practice, and mentor support. Participants follow development plans with lessons, reflections, and exercises, while mentors and administrators organize learning tracks and monitor progress.",
-      stack: ["React Native", "Expo", "Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Node.js"],
+      role: "Product Engineer · Full-stack, end to end",
+      thesis: "A deliberate-practice platform where leaders record short speaking exercises, get mentor feedback, and see their progress over a four-month plan.",
+      description: "Leadership communication programs usually stop at one-off workshops, with no practice in between and no feedback on how people actually speak. Speak, Líder turns that into a continuous cycle: participants record short practices day to day, a mentor reviews them, and progress stays visible across a four-month plan.\n\nA multi-tenant platform with three roles. Participants see the cycle's focus, record in the app with pause, redo, and a live voice meter, and get feedback on their phone. Mentors build plans of up to four stages, listen to recordings, and publish structured feedback, with an automatic transcript that highlights filler words, pauses, and repetitions; tapping a word jumps the audio to that moment. Admins manage the team, mentors, practice catalog, and a public Communication X-Ray quiz that works as the front door. I owned the product end to end: domain modeling, database and authorization, APIs, the processing worker, the mobile app, the web console, and the interface.",
+      stack: ["TypeScript", "React Native", "Expo", "Next.js", "Supabase", "PostgreSQL", "Node.js", "Docker", "Fly.io"],
+      evidenceLabel: "Architecture & decisions",
       evidence: [
-        "Communication assessment with recommendations based on responses",
-        "Learning plans, audio practice, and mentor review",
-        "Audio processing designed for transcription and indicators of pace, long pauses, repetition, and filler words",
-        "Administration for organizations, participants, tracks, and plans; private audio storage",
-        "Web and mobile features implemented; AI integration and remote environments depend on environment infrastructure",
-      ],
-    },
-    {
-      id: "avaliza",
-      featured: true,
-      title: "Avaliza 2.0",
-      domain: "PropTech · Fintech · Multi-tenant SaaS",
-      year: "2026",
-      role: "Lead Frontend Engineer · UI/UX Design · Backend support as needed",
-      thesis:
-        "Multi-tenant platform for the full rental-guarantee lifecycle — proposal through renewal.",
-      description:
-        "B2B fintech/regtech SaaS for real-estate agencies: credit, contracts, delinquency, legal, finance, renewals, and tenant portals in one operation. I led frontend (Next.js BFF, RBAC across 28 roles), shipping accounts payable, delinquency, legal exoneration, interactive training, and credit UX.",
-      stack: [
-        "Next.js 16",
-        "React 19",
-        "TypeScript",
-        "Tailwind CSS",
-        "Django REST",
-        "PostgreSQL",
-        "AWS Bedrock",
-      ],
-      evidence: [
-        "66 routes · 244 BFF handlers · Django backend, no exposed CORS",
-        "Liza: auditable operational AI with human handoff",
-        "Hybrid credit engine, SLA workflows, public tenant portals",
-        "589+ components · Vitest · sandbox demos and typed fallbacks",
+        "Monorepo with an Expo app, a Next.js console, shared TypeScript contracts, and versioned Supabase infrastructure",
+        "Tenant and role isolation with Row Level Security, critical business rules in SQL functions, and privileges that could bypass RLS revoked",
+        "Private audio end to end: signed-URL uploads checked for size, MIME, and ETag before queuing, with resumable uploads if the app closes",
+        "Postgres job queue with leases, fencing tokens, and exponential backoff; a Node worker on Fly.io validates media with ffprobe, rejects silent audio, and produces transcripts and voice metrics",
+        "34 migrations as the source of truth and 264 SQL tests covering schema, authorization, and the queue",
+        "Own visual identity built around the comma as a symbol of pause and listening, with an animated mascot, haptics, and reduced-motion support",
       ],
       shots: [
         {
-          src: "/work/capa_avaliza.png",
-          alt: "Avaliza on a laptop: portfolio dashboard with Liza AI prioritization, contract stats, and a prioritized work queue.",
-          width: 1555,
-          height: 1037,
+          src: "/work/speak-mobile.webp",
+          alt: "Speak, Líder mobile app on three phones: sign-in screen, the participant's home with the current plan and progress, and the free-practice recorder.",
+          width: 1536,
+          height: 1024,
           kind: "hero",
-        },
-        {
-          src: "/work/avaliza-carteira.png",
-          alt: "Avaliza portfolio dashboard: Liza ranks the next contract to act on above active-contract stats and a prioritized work queue.",
-          width: 1024,
-          height: 629,
-          kind: "detail",
-        },
-        {
-          src: "/work/avaliza-contrato.png",
-          alt: "Avaliza contract detail: tenant dossier, lease values, and an approved credit score in one operational view.",
-          width: 1024,
-          height: 629,
-          kind: "detail",
         },
       ],
     },
@@ -254,25 +288,32 @@ export const projects: { intro: string; items: Project[] } = {
       id: "broto",
       featured: true,
       title: "Broto",
-      domain: "EdTech · B2B2C",
+      domain: "EdTech · B2B2C · AI",
       year: "2024",
-      role: "Solo Product Engineer",
-      thesis: "ENEM prep platform for students, teachers, and schools with adaptive practice and AI feedback.",
+      role: "Product, design, and full-stack development",
+      thesis: "ENEM prep platform with adaptive study routines, AI essay grading, and a virtual sprout that grows as the student studies.",
       description:
-        "An ENEM preparation platform for students, teachers, and schools. Practice, study routines, essay feedback, and learning analytics live in a multi-tenant product with intelligence grounded in official material.",
+        "Students prepping for ENEM study without a method, don't know where they're weakest, and drop the routine after a few weeks. Essay grading is the biggest pain and doesn't scale with human reviewers, and schools have good material sitting in PDFs with no view of who stopped studying.\n\nBroto combines past ENEM questions, an adaptive routine, AI essay grading, and gamification: each student looks after a virtual sprout that gains XP and grows from seed to flower. A Bayesian Knowledge Tracing model updates topic mastery with every answer and drives the weekly routine, alongside FSRS flashcards, mock exams, and an AI tutor that answers with RAG over the class's own material. Schools get a teacher → school → network console with risk-of-dropout alerts and a class skill map.",
       stack: [
         "React",
         "TypeScript",
+        "Vite",
         "Supabase",
         "PostgreSQL",
         "Deno",
         "OpenAI",
+        "Turborepo",
+        "Vercel",
+        "Sentry",
       ],
+      evidenceLabel: "Highlights",
       evidence: [
-        "Student app and school console in one monorepo",
-        "RAG essay feedback grounded in INEP guidelines",
-        "BKT mastery, FSRS review, and contextual AI chat",
-        "Row-level tenant isolation across 26 migrations",
+        "AI essay grading per INEP competency (C1–C5), with inline rewrite suggestions and a RAG engine grounded in the official guide",
+        "Bayesian Knowledge Tracing per topic feeding an adaptive weekly routine, FSRS flashcards, and an error-aware AI tutor",
+        "Institution console with RBAC, engagement status, dropout-risk alerts, skill maps, bulk student import, and PDF reports",
+        "Turborepo monorepo with 40+ Deno Edge Functions behind a centralized authorization layer",
+        "Multi-tenant Row Level Security across 47 versioned migrations, built toward white-label",
+        "Strict TypeScript, Vitest and Deno tests, CI, Sentry in production, and DOMPurify-sanitized question HTML",
       ],
       shots: [
         {
@@ -298,6 +339,54 @@ export const projects: { intro: string; items: Project[] } = {
         },
       ],
       url: "https://www.brotoenem.com.br",
+    },
+    {
+      id: "sws-prospeccao",
+      featured: true,
+      title: "SWS Prospecção",
+      domain: "B2B sales intelligence · Public data · AI",
+      year: "",
+      role: "Product, full-stack development, and deployment",
+      thesis: "Sales intelligence that reads official public sources every day and turns scattered documents into qualified leads for a security and facilities company.",
+      description:
+        "An outsourced-services company sells best when it gets there before the competition: when a building site opens, when a building is handed over, or months before a public contract expires. That information exists, but it is spread across official portals, monthly city spreadsheets, procurement APIs, and the Official Gazette.\n\nThe system collects from six official sources daily and moves each record through collect → extract → deduplicate → qualify → approach → follow up. Every opportunity answers four questions: why now, who to contact, how to talk to them, and what the next step is. AI is used only where there is free text (bid documents); everything that moves priority is driven by explicit, auditable rules, and nothing is ever sent automatically.",
+      stack: [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy",
+        "PostgreSQL",
+        "React",
+        "TypeScript",
+        "Vite",
+        "Claude API",
+        "Tesseract OCR",
+        "Docker",
+        "GitHub Actions",
+      ],
+      evidenceLabel: "Highlights",
+      evidence: [
+        "~3,700 qualified opportunities in São Paulo, 330 high priority, 243 public works with the bid winner identified, and 471 with a contact found",
+        "Incremental daily collection from permits, PNCP, the Official Gazette, environmental licenses, and CNPJ records, with retries, content-hash change detection, and a per-source health panel",
+        "Deduplication that auto-merges strong keys and queues lookalikes (same lot, normalized address, IDF-weighted name similarity) for human review",
+        "Two independent, editable scores — sales priority and data confidence — recalculated instantly, with each criterion's contribution shown",
+        "Claude reads bid documents page by page (OCR for scans) and cites document, page, and passage for every requirement, then checks fit, estimates costs, and drafts an action plan",
+      ],
+      shots: [
+        {
+          src: "/work/sws-prospeccao-capa.webp",
+          alt: "SWS Prospecção on a laptop: home dashboard with today's priorities, 330 high-priority opportunities, 22 open service bids, and where the data comes from.",
+          width: 1586,
+          height: 992,
+          kind: "hero",
+        },
+        {
+          src: "/work/sws-prospeccao-fontes.webp",
+          alt: "SWS Prospecção data sources panel: each official source with last update, data coverage date, opportunity count, and staleness alerts.",
+          width: 2000,
+          height: 1528,
+          kind: "detail",
+        },
+      ],
     },
     {
       id: "spacesense",
@@ -500,6 +589,7 @@ export const projects: { intro: string; items: Project[] } = {
       description:
         "A public-private program built with municipalities: residents learn full-stack development through project-based learning — an app and a site shipped in the first semester alone — inside a student platform with courses, tracks, projects, and assessments, backed by a 24/7 AI tutor and a job-matching network into partner companies.",
       stack: ["Angular", "TypeScript", "RxJS", "NgRx", "Node.js", "PostgreSQL"],
+      evidenceLabel: "Highlights",
       evidence: [
         "Student LMS: courses, learning tracks, projects, and assessments in one dashboard",
         "24/7 in-platform AI tutor answering student questions",
@@ -508,10 +598,10 @@ export const projects: { intro: string; items: Project[] } = {
       ],
       shots: [
         {
-          src: "/work/capa_desenvolve.png",
-          alt: "Projeto Desenvolve on a laptop: student LMS dashboard with courses, tracks, and learning progress.",
-          width: 1531,
-          height: 1072,
+          src: "/work/capa_desenvolve.webp",
+          alt: "Projeto Desenvolve on a laptop: student dashboard with an encouragement banner, a continue-watching course card, and the student's courses.",
+          width: 1585,
+          height: 992,
           kind: "hero",
         },
         {
@@ -551,6 +641,7 @@ export const projects: { intro: string; items: Project[] } = {
         "REST APIs",
         "Vercel",
       ],
+      evidenceLabel: "Highlights",
       evidence: [
         "Multi-dimensional matching across location, budget, routine, and lifestyle",
         "B2C candidate onboarding and B2B agency dashboards in one product",
@@ -585,6 +676,7 @@ export const projects: { intro: string; items: Project[] } = {
         "PostgreSQL",
         "Zustand",
       ],
+      evidenceLabel: "Highlights",
       evidence: [
         "Group-buy (CEG) creation and management with per-participant status",
         "P2P marketplace with listing reservation and sale states",

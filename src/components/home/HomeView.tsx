@@ -5,10 +5,10 @@ import { useEffect, useState } from "react";
 import SiteHeader from "@/components/chrome/SiteHeader";
 import SplashScreen from "@/components/chrome/SplashScreen";
 import AboutSection from "@/components/home/AboutSection";
+import AsciiCat from "@/components/home/AsciiCat";
 import ContactSection from "@/components/home/ContactSection";
 import ProofBar from "@/components/home/ProofBar";
 import WorkSection from "@/components/home/WorkSection";
-import HeroDrawing from "@/components/home/HeroDrawing";
 import { useContent } from "@/lib/language";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -108,7 +108,7 @@ export default function HomeView() {
               </>
             )}
           </div>
-          <HeroDrawing ready={heroReady} />
+          <AsciiCat ready={heroReady} />
         </section>
 
         <ProofBar />

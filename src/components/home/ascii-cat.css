@@ -1,0 +1,86 @@
+/* Hero cat — shaded ASCII */
+.ascii-cat {
+  --cat-eye: #a8901c;
+  --cat-pink: #c9707c;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: min(44%, 32rem);
+  color: var(--text);
+  visibility: hidden;
+  transform: translateY(-50%);
+}
+
+[data-theme="dark"] .ascii-cat {
+  --cat-eye: #d9c766;
+  --cat-pink: #e7a1a8;
+  color: #e9e5dc;
+}
+
+.ascii-cat--ready {
+  visibility: visible;
+}
+
+.ascii-cat__button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 1rem;
+  cursor: pointer;
+}
+
+.ascii-cat__button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+.ascii-cat canvas {
+  display: block;
+  width: 100%;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.ascii-cat__status {
+  position: absolute;
+  z-index: 1;
+  top: 4%;
+  right: 0;
+  left: 62%;
+  pointer-events: none;
+}
+
+.ascii-cat__bubble {
+  display: inline-block;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem 0.85rem 0.85rem 0.15rem;
+  background: var(--surface);
+  color: var(--text);
+  font: 0.72rem/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .hero:has(.ascii-cat) {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .ascii-cat {
+    position: relative;
+    top: 0;
+    right: auto;
+    width: min(92%, 22rem);
+    align-self: center;
+    transform: none;
+  }
+
+  .ascii-cat__status {
+    left: 55%;
+  }
+}

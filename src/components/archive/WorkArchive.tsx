@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import { useReducedMotion } from "motion/react";
 import Reveal from "@/components/Reveal";
 import CompactSectionHeader from "@/components/work/CompactSectionHeader";
 import SiteHeader from "@/components/chrome/SiteHeader";
 import { useContent } from "@/lib/language";
 import { detailShots, heroShot } from "@/lib/projects";
-import type { Project, ProjectShot } from "@/data/content";
+import type { Project, ProjectShot, ProjectVideo } from "@/data/content";
 
 type WorkCopy = ReturnType<typeof useContent>["work"];
 
@@ -40,6 +41,29 @@ function CaseShots({
   );
 }
 
+function CaseVideo({ video }: { video: ProjectVideo }) {
+  const reduced = useReducedMotion();
+
+  return (
+    <figure className="case-video" style={{ aspectRatio: `${video.width} / ${video.height}` }}>
+      <video
+        key={reduced ? "static" : "autoplay"}
+        src={video.src}
+        poster={video.poster}
+        width={video.width}
+        height={video.height}
+        aria-label={video.label}
+        muted
+        loop
+        playsInline
+        autoPlay={!reduced}
+        controls={!!reduced}
+        preload={reduced ? "none" : "metadata"}
+      />
+    </figure>
+  );
+}
+
 function FeaturedCase({
   project,
   work,
@@ -52,6 +76,13 @@ function FeaturedCase({
   index?: number;
 }) {
   const shots = detailShots(project);
+  const evidenceList = (
+    <ul className="case__points">
+      {project.evidence.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
 
   return (
     <article id={`project-${project.id}`} className="case">
@@ -65,7 +96,13 @@ function FeaturedCase({
             </p>
             <h2 className="case__title">{project.title}</h2>
             <p className="case__lead">{project.thesis}</p>
-            <p className="case__body">{project.description}</p>
+            {project.description.split("\n\n").map((paragraph) => (
+              <p key={paragraph} className="case__body">
+                {paragraph}
+              </p>
+            ))}
+
+            {project.video && <CaseVideo video={project.video} />}
 
             {project.url && (
               <a href={project.url} target="_blank" rel="noreferrer" className="dvd-more-link">
@@ -73,11 +110,7 @@ function FeaturedCase({
               </a>
             )}
 
-            <ul className="case__points">
-              {project.evidence.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+            {!project.evidenceLabel && evidenceList}
           </div>
 
           <aside className="case__aside" aria-label={project.title}>
@@ -92,6 +125,12 @@ function FeaturedCase({
                 <div>
                   <dt>{work.stackLabel}</dt>
                   <dd>{project.stack.join(", ")}</dd>
+                </div>
+              )}
+              {project.evidenceLabel && (
+                <div>
+                  <dt>{project.evidenceLabel}</dt>
+                  <dd>{evidenceList}</dd>
                 </div>
               )}
             </dl>

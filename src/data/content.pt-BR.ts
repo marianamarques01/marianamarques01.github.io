@@ -104,6 +104,7 @@ type ProjectTranslation = {
   role: string;
   thesis: string;
   description: string;
+  evidenceLabel?: string;
   evidence: string[];
   metricLabel: string;
 };
@@ -113,6 +114,7 @@ const projectTranslations: Record<Project["id"], ProjectTranslation> = {
     role: "Desenvolvimento de software e hardware",
     thesis: "Miniconsole com ESP32 criado como presente, com jogos, áudio, câmera e painel web.",
     description: "Criado como presente de aniversário para minha namorada, o miniconsole alcançou mais de 1,8 milhão de pessoas depois que ela compartilhou um vídeo no TikTok. Para nosso aniversário de namoro, desenvolvi uma versão aprimorada que reúne software embarcado, hardware e interfaces.",
+    evidenceLabel: "Destaques",
     evidence: [
       "Mais jogos e display maior, com resolução melhor",
       "Sistema de áudio e bateria recarregável integrada",
@@ -123,29 +125,32 @@ const projectTranslations: Record<Project["id"], ProjectTranslation> = {
     metricLabel: "",
   },
   speak: {
-    role: "",
-    thesis: "Plataforma web e mobile de aprendizagem e desenvolvimento da comunicação de líderes e equipes.",
-    description: "O Speak, Líder integra recursos de LMS, práticas em áudio e acompanhamento por mentoras. Participantes seguem planos de desenvolvimento com aulas, reflexões e exercícios, enquanto mentoras e administradores organizam trilhas e acompanham o progresso.",
+    role: "Engenheira de Produto · Full-stack, de ponta a ponta",
+    thesis: "Plataforma de prática deliberada em que líderes gravam pequenas práticas de fala, recebem retorno de uma mentora e acompanham a evolução em um plano de quatro meses.",
+    description: "Programas de comunicação para lideranças costumam ficar em workshops pontuais, sem prática entre os encontros e sem retorno sobre a própria fala. O Speak, Líder resolve isso com um ciclo contínuo: a pessoa grava pequenas práticas no dia a dia, uma mentora revisa e a evolução fica visível ao longo de um plano de quatro meses.\n\nUma plataforma multiempresa com três perfis. A participante vê o foco do ciclo, grava pelo app com pausa, refazer e nível de voz ao vivo, e recebe o retorno no próprio aparelho. A mentora monta planos de até quatro etapas, ouve as gravações e publica um retorno estruturado, apoiada por uma transcrição automática com muletas, pausas e repetições marcadas; um toque numa palavra leva o áudio até aquele trecho. A administração cuida da equipe, das mentoras, do catálogo de práticas e do Raio-X de Comunicação, um quiz público que serve de porta de entrada. Fui responsável pelo produto de ponta a ponta: modelagem de domínio, banco e autorização, APIs, worker de processamento, app mobile, painel web e interface.",
+    evidenceLabel: "Arquitetura e decisões",
     evidence: [
-      "Raio-X de comunicação com recomendações conforme as respostas",
-      "Planos de aprendizagem, práticas em áudio e acompanhamento por mentoras",
-      "Fluxo de áudio preparado para transcrição e indicadores de ritmo, pausas longas, repetições e palavras de apoio",
-      "Administração de empresas, participantes, trilhas e planos, com armazenamento privado dos áudios",
-      "Funcionalidades web e mobile implementadas; integração de IA e ambientes remotos dependem da infraestrutura de cada ambiente",
+      "Monorepo com app Expo, painel Next.js, contratos TypeScript compartilhados e infraestrutura Supabase versionada",
+      "Isolamento entre empresas e papéis com Row Level Security, regras críticas em funções SQL e privilégios que poderiam contornar o RLS revogados",
+      "Áudio privado de ponta a ponta: upload por URL assinada, com tamanho, MIME e ETag conferidos antes da fila, e envio retomado se o app for fechado",
+      "Fila no Postgres com lease, fencing token e backoff exponencial; um worker Node no Fly.io valida a mídia com ffprobe, rejeita áudio sem fala e gera transcrição e métricas de voz",
+      "34 migrations como fonte de verdade e 264 testes SQL de schema, autorização e fila",
+      "Identidade própria com a vírgula como símbolo de pausa e escuta, mascote animado, retorno háptico e respeito à redução de movimento",
     ],
     metricLabel: "",
   },
   avaliza: {
-    role: "Engenheira Frontend Líder · UI/UX Design · Apoio em backend quando necessário",
+    role: "Líder de Frontend · Desenvolvedora Full-Stack · UI/UX Design",
     thesis:
-      "Plataforma multi-tenant para o ciclo completo da garantia locatícia — da proposta à renovação.",
+      "Plataforma de garantia locatícia que conecta equipes internas, imobiliárias e inquilinos.",
     description:
-      "SaaS fintech/regtech B2B para imobiliárias: crédito, contratos, inadimplência, jurídico, financeiro, renovações e portais do inquilino em uma operação só. Liderança de frontend (BFF Next.js, RBAC com 28 perfis), entregando contas a pagar, inadimplência, exoneração jurídica, jornadas de treinamento e UX de crédito.",
+      "Plataforma multi-tenant que cobre análise de crédito, ativação de garantia, contratos, atendimento, inadimplência, jurídico, financeiro e renovações.\n\nComo desenvolvedora full-stack e líder de frontend, ajudei a definir a arquitetura do frontend e transformei regras de negócio complexas em fluxos para diferentes grupos de usuários. Trabalhei diretamente com stakeholders para esclarecer requisitos, desenhar interfaces e entregar funcionalidades ao longo de todo o ciclo da garantia locatícia.",
+    evidenceLabel: "Minhas contribuições",
     evidence: [
-      "66 rotas · 244 handlers BFF · backend Django sem CORS exposto",
-      "Liza: IA operacional auditável com escalação humana",
-      "Motor de crédito híbrido, SLAs no fluxo, portais públicos do inquilino",
-      "589+ componentes · Vitest · sandbox e fallbacks tipados",
+      "Defini a arquitetura do frontend com Next.js, TypeScript e uma camada Backend for Frontend integrada às APIs Django REST.",
+      "Construí interfaces e fluxos baseados em perfis para equipes internas, imobiliárias e inquilinos.",
+      "Entreguei funcionalidades de ativação de garantia, chamados de suporte, contas a pagar, inadimplência e jurídico.",
+      "Criei componentes de UI reutilizáveis e cuidei de validação, permissões e integração com APIs nos fluxos conectados.",
     ],
     metricLabel: "",
   },
@@ -154,6 +159,7 @@ const projectTranslations: Record<Project["id"], ProjectTranslation> = {
     thesis: "Plataforma de moradia compartilhada que forma grupos compatíveis e conecta à locação.",
     description:
       "Uma plataforma B2B2C que conecta candidatos a moradia compartilhada, forma grupos com score de compatibilidade e os encaminha para o fluxo imobiliário de locação — sem fragmentar a jornada entre redes sociais, planilhas e negociação manual.",
+    evidenceLabel: "Destaques",
     evidence: [
       "Matching multidimensional por localização, orçamento, rotina e estilo de convivência",
       "Onboarding B2C para candidatos e dashboards B2B para imobiliárias em um único produto",
@@ -163,15 +169,33 @@ const projectTranslations: Record<Project["id"], ProjectTranslation> = {
     metricLabel: "dimensões de compatibilidade no matching",
   },
   broto: {
-    role: "Engenheira de Produto (solo)",
-    thesis: "Plataforma de preparação para o ENEM com prática adaptativa e feedback por IA.",
+    role: "Produto, design e desenvolvimento full-stack",
+    thesis: "Plataforma de preparação para o ENEM com rotina adaptativa, correção de redação por IA e um broto virtual que cresce conforme o aluno estuda.",
     description:
-      "Uma plataforma de preparação para o ENEM voltada a alunos, professores e escolas. Exercícios, rotinas de estudo, feedback de redação e analytics de aprendizagem convivem em um produto multi-tenant com inteligência fundamentada em material oficial.",
+      "O aluno estuda sem método, não sabe onde está mais fraco e larga a rotina depois de poucas semanas. A redação é a maior dor do ENEM e a correção humana frequente não escala; a escola tem conteúdo bom parado em PDFs e não sabe quem parou de estudar.\n\nO Broto junta questões de provas anteriores, rotina adaptativa, correção de redação por IA e gamificação: o aluno cuida de um broto virtual que ganha XP e cresce de semente a flor. Um modelo de Bayesian Knowledge Tracing atualiza o domínio de cada tópico a cada resposta e gera a rotina da semana, ao lado de flashcards com FSRS, simulados e um tira-dúvidas com RAG sobre o material da própria turma. As instituições têm um painel professor → escola → rede com alertas de risco de abandono e mapa de habilidades da turma.",
+    evidenceLabel: "Destaques",
     evidence: [
-      "App do aluno e console da escola em um único monorepo",
-      "Feedback de redação via RAG fundamentado nas diretrizes do INEP",
-      "Domínio via BKT, revisão via FSRS e chat de IA contextual",
-      "Isolamento de tenant em nível de linha em 26 migrations",
+      "Correção de redação por competência (C1 a C5), com marcações trecho a trecho e motor RAG ancorado na cartilha oficial do INEP",
+      "Bayesian Knowledge Tracing por tópico alimentando a rotina adaptativa, flashcards com FSRS e um Broto IA que classifica o tipo de erro",
+      "Painel institucional com RBAC, status de engajamento, alertas de abandono, mapa de habilidades, importação em lote e relatório em PDF",
+      "Monorepo com Turborepo e mais de 40 Edge Functions em Deno com camada de autorização centralizada",
+      "Multi-tenant com Row Level Security em 47 migrations versionadas, rumo ao white-label",
+      "TypeScript strict, Vitest e Deno test, CI, Sentry em produção e HTML de questões sanitizado com DOMPurify",
+    ],
+    metricLabel: "",
+  },
+  "sws-prospeccao": {
+    role: "Produto, desenvolvimento full-stack e deploy",
+    thesis: "Inteligência comercial que lê fontes públicas oficiais todos os dias e transforma documentos soltos em oportunidades de venda para uma empresa de segurança e facilities.",
+    description:
+      "Uma empresa de serviços terceirizados vende melhor quando chega antes da concorrência: no começo da obra, na entrega do prédio ou meses antes de um contrato público vencer. Essas informações existem, mas ficam espalhadas em portais oficiais, planilhas mensais da Prefeitura, APIs de compras públicas e no Diário Oficial.\n\nO sistema coleta seis fontes oficiais todo dia e leva cada registro por coletar → extrair → deduplicar → qualificar → abordar → acompanhar. Cada oportunidade responde a quatro perguntas: por que agora, quem procurar, como falar com essa pessoa e qual o próximo passo. A IA entra só onde há texto livre (editais); o que move a prioridade são regras explícitas e auditáveis, e nada é enviado automaticamente.",
+    evidenceLabel: "Destaques",
+    evidence: [
+      "~3.700 oportunidades qualificadas em São Paulo, 330 de prioridade alta, 243 obras públicas com vencedor identificado e 471 já com contato",
+      "Coleta incremental diária de alvarás, PNCP, Diário Oficial, licenças ambientais e CNPJ, com novas tentativas, detecção de mudança por hash e painel de saúde por fonte",
+      "Deduplicação que junta chaves fortes automaticamente e sugere parecidos (mesmo lote, endereço normalizado, similaridade ponderada por IDF) para revisão humana",
+      "Dois eixos de pontuação editáveis, prioridade comercial e confiança nos dados, recalculados na hora e com a contribuição de cada critério",
+      "Claude lê editais página a página (com OCR) e cita documento, página e trecho de cada exigência; depois compara com o cadastro, calcula custos e monta o plano de ação",
     ],
     metricLabel: "",
   },
@@ -255,6 +279,7 @@ const projectTranslations: Record<Project["id"], ProjectTranslation> = {
     thesis: "LMS de bootcamp municipal com cursos, trilhas, avaliações, tutor IA e match de vagas.",
     description:
       "Um programa público-privado construído com prefeituras: moradores aprendem desenvolvimento full-stack por meio de aprendizagem baseada em projetos — um app e um site já no primeiro semestre — dentro de uma plataforma do aluno com cursos, trilhas, projetos e avaliações, com apoio de um tutor de IA 24h e uma rede de conexão a vagas em empresas parceiras.",
+    evidenceLabel: "Destaques",
     evidence: [
       "LMS do aluno: cursos, trilhas, projetos e avaliações em um único dashboard",
       "Tutor de IA 24h dentro da plataforma para tirar dúvidas dos alunos",
@@ -268,6 +293,7 @@ const projectTranslations: Record<Project["id"], ProjectTranslation> = {
     thesis: "Marketplace de photocards de K-pop com CEGs, trocas P2P, chat e reputação.",
     description:
       "Um marketplace mobile-first para a comunidade de colecionadores de photocards de K-pop, unificando compras coletivas (CEGs), trocas P2P, coleção pessoal, chat e reputação entre colecionadores. Reescrito de um protótipo em Ionic/Angular para um app universal em Expo — iOS, Android e Web — com Supabase cuidando de autenticação, dados, storage e realtime.",
+    evidenceLabel: "Destaques",
     evidence: [
       "Criação e gestão de CEGs com status por participante",
       "Mercado P2P com reserva de anúncio e estados de venda",
@@ -327,6 +353,7 @@ export const projects: { intro: string; items: Project[] } = {
       role: t.role,
       thesis: t.thesis,
       description: t.description,
+      evidenceLabel: project.evidenceLabel ? t.evidenceLabel : undefined,
       evidence: t.evidence,
       metric: project.metric ? { ...project.metric, label: t.metricLabel } : undefined,
     };
