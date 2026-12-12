@@ -205,10 +205,10 @@ export const projects: { intro: string; items: Project[] } = {
       ],
       shots: [
         {
-          src: "/work/capa_avaliza.png",
-          alt: "Avaliza on a laptop: portfolio dashboard with Liza AI prioritization, contract stats, and a prioritized work queue.",
-          width: 1555,
-          height: 1037,
+          src: "/work/capa_avaliza.webp",
+          alt: "Avaliza on a laptop: My Tasks screen where Liza recommends the next step above a board of pending tasks grouped by due date.",
+          width: 1448,
+          height: 1086,
           kind: "hero",
         },
         {
@@ -252,7 +252,7 @@ export const projects: { intro: string; items: Project[] } = {
         "Web panel for configuration and management",
         "Future exploration: GPS, maps, and navigation",
       ],
-      shots: [{ src: "/work/miniconsole.jpg", alt: "ESP32 mini console with speakers, camera, and a blue games interface on its display.", width: 1448, height: 1086, kind: "hero" }],
+      shots: [{ src: "/work/miniconsole.webp", alt: "ESP32-S3 mini console with stereo speakers and camera, its display showing the colombiOS menu with games, music, video, album, and apps.", width: 1448, height: 1086, kind: "hero" }],
       url: "https://lnkd.in/d3qK-vV5",
     },
     {
@@ -317,10 +317,10 @@ export const projects: { intro: string; items: Project[] } = {
       ],
       shots: [
         {
-          src: "/work/capa_broto.png",
-          alt: "Broto on a laptop: student dashboard with growth level, AI-suggested review, and performance-by-area stats.",
-          width: 1446,
-          height: 962,
+          src: "/work/capa_broto.webp",
+          alt: "Broto on a laptop: student dashboard with the growing plant level, a priority review, daily missions, streak, and performance-by-area stats.",
+          width: 1448,
+          height: 1086,
           kind: "hero",
         },
         {
