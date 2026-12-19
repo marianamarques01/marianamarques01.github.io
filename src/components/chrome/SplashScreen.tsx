@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
-import HandWalkMark from "@/components/HandWalkMark";
+import SplashAsciiBar from "@/components/chrome/SplashAsciiBar";
 
 const STORAGE_KEY = "portfolio-splash-seen";
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -102,12 +102,12 @@ export default function SplashScreen({
             </motion.p>
 
             <motion.div
-              className="splash-hand"
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.45, ease: EASE }}
+              className="splash-loader"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4, delay: 0.4, ease: EASE }}
             >
-              <HandWalkMark />
+              <SplashAsciiBar delay={450} duration={1450} />
             </motion.div>
           </div>
 

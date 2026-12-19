@@ -566,6 +566,9 @@ export const work = {
   systemNote: "Modelo do sistema / lógica de funcionamento",
   landingKicker: "Sites institucionais, ferramentas internas e projetos pessoais",
   landingTitle: "Mais projetos, ideias e experimentos.",
+  tabsLabel: "Tipo de projeto",
+  tabFeatured: "Produtos em destaque",
+  tabMore: "Mais projetos, ideias e experimentos",
   prevLabel: "Anterior",
   nextLabel: "Próximo",
 };

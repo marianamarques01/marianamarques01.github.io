@@ -120,6 +120,8 @@ export type ProjectShot = {
   height: number;
   /** hero fills the case; detail sits in the supporting strip */
   kind: "hero" | "detail";
+  /** show the whole mockup inside cards instead of filling and cropping */
+  fit?: "contain";
 };
 
 export type ProjectVideo = {
@@ -205,7 +207,7 @@ export const projects: { intro: string; items: Project[] } = {
       ],
       shots: [
         {
-          src: "/work/capa_avaliza.webp",
+          src: "/work/capa_avaliza-sem-fundo.webp",
           alt: "Avaliza on a laptop: My Tasks screen where Liza recommends the next step above a board of pending tasks grouped by due date.",
           width: 1448,
           height: 1086,
@@ -252,7 +254,7 @@ export const projects: { intro: string; items: Project[] } = {
         "Web panel for configuration and management",
         "Future exploration: GPS, maps, and navigation",
       ],
-      shots: [{ src: "/work/miniconsole.webp", alt: "ESP32-S3 mini console with stereo speakers and camera, its display showing the colombiOS menu with games, music, video, album, and apps.", width: 1448, height: 1086, kind: "hero" }],
+      shots: [{ src: "/work/miniconsole-sem-fundo.webp", alt: "ESP32-S3 mini console with stereo speakers and camera, its display showing the colombiOS menu with games, music, video, album, and apps.", width: 1448, height: 1086, kind: "hero" }],
       url: "https://lnkd.in/d3qK-vV5",
     },
     {
@@ -276,11 +278,12 @@ export const projects: { intro: string; items: Project[] } = {
       ],
       shots: [
         {
-          src: "/work/speak-mobile.webp",
+          src: "/work/speak-mobile-sem-fundo.webp",
           alt: "Speak, Líder mobile app on three phones: sign-in screen, the participant's home with the current plan and progress, and the free-practice recorder.",
-          width: 1536,
-          height: 1024,
+          width: 1447,
+          height: 977,
           kind: "hero",
+          fit: "contain",
         },
       ],
     },
@@ -317,11 +320,12 @@ export const projects: { intro: string; items: Project[] } = {
       ],
       shots: [
         {
-          src: "/work/capa_broto.webp",
+          src: "/work/capa_broto-sem-fundo.webp",
           alt: "Broto on a laptop: student dashboard with the growing plant level, a priority review, daily missions, streak, and performance-by-area stats.",
-          width: 1448,
-          height: 1086,
+          width: 1378,
+          height: 991,
           kind: "hero",
+          fit: "contain",
         },
         {
           src: "/work/broto-dashboard.png",
@@ -373,11 +377,12 @@ export const projects: { intro: string; items: Project[] } = {
       ],
       shots: [
         {
-          src: "/work/sws-prospeccao-capa.webp",
+          src: "/work/sws-prospeccao-capa-sem-fundo.webp",
           alt: "SWS Prospecção on a laptop: home dashboard with today's priorities, 330 high-priority opportunities, 22 open service bids, and where the data comes from.",
-          width: 1586,
+          width: 1399,
           height: 992,
           kind: "hero",
+          fit: "contain",
         },
         {
           src: "/work/sws-prospeccao-fontes.webp",
@@ -598,11 +603,12 @@ export const projects: { intro: string; items: Project[] } = {
       ],
       shots: [
         {
-          src: "/work/capa_desenvolve.webp",
+          src: "/work/capa_desenvolve-sem-fundo.webp",
           alt: "Projeto Desenvolve on a laptop: student dashboard with an encouragement banner, a continue-watching course card, and the student's courses.",
-          width: 1585,
-          height: 992,
+          width: 1400,
+          height: 968,
           kind: "hero",
+          fit: "contain",
         },
         {
           src: "/work/desenvolve1.jpeg",
@@ -650,7 +656,7 @@ export const projects: { intro: string; items: Project[] } = {
       ],
       shots: [
         {
-          src: "/work/reppub-app.jpg",
+          src: "/work/reppub-app-sem-fundo.webp",
           alt: "Reppub app screens showing housing filters, a match, and a listing.",
           width: 1672,
           height: 941,
@@ -685,7 +691,7 @@ export const projects: { intro: string; items: Project[] } = {
       ],
       shots: [
         {
-          src: "/work/capa_collecty.png",
+          src: "/work/capa_collecty-sem-fundo.webp",
           alt: "CollectyCard on a laptop: K-pop photocard marketplace with group buys, trading, and collector profiles.",
           width: 3957,
           height: 2657,
@@ -987,6 +993,9 @@ export const work = {
   systemNote: "System model / working logic",
   landingKicker: "Institutional sites, internal tools, and personal projects",
   landingTitle: "More projects, ideas and experiments.",
+  tabsLabel: "Project type",
+  tabFeatured: "Selected products",
+  tabMore: "More projects, ideas & experiments",
   prevLabel: "Previous",
   nextLabel: "Next",
 };

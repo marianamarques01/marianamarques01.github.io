@@ -2,14 +2,17 @@
 
 import Image from "next/image";
 import { useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Reveal from "@/components/Reveal";
-import CompactSectionHeader from "@/components/work/CompactSectionHeader";
 import SiteHeader from "@/components/chrome/SiteHeader";
 import { useContent } from "@/lib/language";
 import { detailShots, heroShot } from "@/lib/projects";
 import type { Project, ProjectShot, ProjectVideo } from "@/data/content";
 
 type WorkCopy = ReturnType<typeof useContent>["work"];
+type TabId = "featured" | "more";
+
+const MORE_HASH = "mais";
 
 function CaseShots({
   shots,
@@ -184,6 +187,56 @@ export default function WorkArchive() {
   const visible = projects.items.filter((project) => !project.hidden);
   const featured = visible.filter((project) => project.featured);
   const compact = visible.filter((project) => !project.featured);
+  const [activeTab, setActiveTab] = useState<TabId>("featured");
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const compactIds = compact.map((project) => project.id).join(",");
+
+  const tabs: { id: TabId; label: string; count: number }[] = [
+    { id: "featured", label: work.tabFeatured, count: featured.length },
+    ...(compact.length > 0
+      ? [{ id: "more" as const, label: work.tabMore, count: compact.length }]
+      : []),
+  ];
+
+  // Deep links: #mais, or #project-<id> of a project that lives in the second tab.
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash.slice(1);
+      if (!hash) return;
+      const inMore =
+        hash === MORE_HASH ||
+        compactIds.split(",").some((id) => `project-${id}` === hash);
+      setActiveTab(inMore ? "more" : "featured");
+      if (hash.startsWith("project-")) {
+        requestAnimationFrame(() =>
+          document.getElementById(hash)?.scrollIntoView({ block: "start" }),
+        );
+      }
+    };
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, [compactIds]);
+
+  function selectTab(id: TabId) {
+    setActiveTab(id);
+    const url = id === "more" ? `#${MORE_HASH}` : window.location.pathname;
+    window.history.replaceState(null, "", url);
+  }
+
+  function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const keys: Record<string, number> = {
+      ArrowRight: (index + 1) % tabs.length,
+      ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+    };
+    const next = keys[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    selectTab(tabs[next].id);
+    tabRefs.current[next]?.focus();
+  }
 
   return (
     <>
@@ -203,35 +256,64 @@ export default function WorkArchive() {
           </Reveal>
         </header>
 
-        <section className="case-list" aria-label={home.archiveLabel}>
-          {featured.map((project, index) => (
-            <FeaturedCase
-              key={project.id}
-              project={project}
-              work={work}
-              priority={index === 0}
-              index={index}
-            />
+        <div className="work-tabs" role="tablist" aria-label={work.tabsLabel}>
+          {tabs.map((tab, index) => (
+            <button
+              key={tab.id}
+              ref={(el) => {
+                tabRefs.current[index] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`work-tab-${tab.id}`}
+              aria-controls={`work-panel-${tab.id}`}
+              aria-selected={activeTab === tab.id}
+              tabIndex={activeTab === tab.id ? 0 : -1}
+              className="work-tab"
+              onClick={() => selectTab(tab.id)}
+              onKeyDown={(event) => onTabKeyDown(event, index)}
+            >
+              <span>{tab.label}</span>
+              <span className="work-tab__count">{String(tab.count).padStart(2, "0")}</span>
+            </button>
           ))}
+        </div>
+
+        <section
+          className="case-list"
+          role="tabpanel"
+          id="work-panel-featured"
+          aria-labelledby="work-tab-featured"
+          hidden={activeTab !== "featured"}
+        >
+          {activeTab === "featured" &&
+            featured.map((project, index) => (
+              <FeaturedCase
+                key={project.id}
+                project={project}
+                work={work}
+                priority={index === 0}
+                index={index}
+              />
+            ))}
         </section>
 
         {compact.length > 0 && (
-          <section className="compact-section" aria-labelledby="compact-title">
-            <Reveal>
-              <CompactSectionHeader
-                kicker={work.landingKicker}
-                title={work.landingTitle}
-                count={compact.length}
-                titleId="compact-title"
-                as="h2"
-              />
-            </Reveal>
-
-            <div className="compact-list">
-              {compact.map((project, index) => (
-                <CompactProjectRow key={project.id} project={project} index={index} />
-              ))}
-            </div>
+          <section
+            className="compact-section"
+            role="tabpanel"
+            id="work-panel-more"
+            aria-labelledby="work-tab-more"
+            hidden={activeTab !== "more"}
+          >
+            <p className="compact-section-kicker">{work.landingKicker}</p>
+            {activeTab === "more" && (
+              <div className="compact-list">
+                {compact.map((project, index) => (
+                  <CompactProjectRow key={project.id} project={project} index={index} />
+                ))}
+              </div>
+            )}
           </section>
         )}
       </main>

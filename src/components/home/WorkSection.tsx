@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import CompactWorkCarousel from "@/components/home/CompactWorkCarousel";
 import { heroShot } from "@/lib/projects";
 import { useContent } from "@/lib/language";
 import type { Project } from "@/data/content";
@@ -79,7 +78,7 @@ function ProjectCard({
               {shot && (
                 <>
                   <Image
-                    className="pcard-img"
+                    className={shot.fit === "contain" ? "pcard-img pcard-img--contain" : "pcard-img"}
                     src={shot.src}
                     alt={shot.alt}
                     width={shot.width}
@@ -136,8 +135,6 @@ export default function WorkSection() {
           />
         ))}
       </div>
-
-      <CompactWorkCarousel />
 
       <Reveal>
         <Link href="/work" className="dvd-more-link link-slide">
