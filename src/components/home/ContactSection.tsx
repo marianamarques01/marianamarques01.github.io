@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import RestingCat from "@/components/home/RestingCat";
 import { useContent, useUi } from "@/lib/language";
 
 export default function ContactSection() {
@@ -25,15 +26,18 @@ export default function ContactSection() {
 
   return (
     <footer id="contact" className="contact">
-      <h2>
-        <a href={`mailto:${site.email}`} className="contact__line" onPointerMove={(e) => {
-            const r = e.currentTarget.getBoundingClientRect();
-            e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
-            e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
-          }}>
-          {t.talk}
-        </a>
-      </h2>
+      <div className="contact__word">
+        <h2>
+          <a href={`mailto:${site.email}`} className="contact__line" onPointerMove={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
+              e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
+            }}>
+            {t.talk}
+          </a>
+        </h2>
+        <RestingCat pose="nap" />
+      </div>
       <div className="contact__grid">
         <p className="lead">{contact.note}</p>
         <div className="contact__mail">

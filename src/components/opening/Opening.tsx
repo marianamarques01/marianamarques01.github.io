@@ -2,31 +2,43 @@
 
 import { useEffect, useRef } from "react";
 import { useUi } from "@/lib/language";
-import { cordAct } from "./cord";
+import { catAct } from "./cat";
+import { CatRenderer } from "./catRender";
 import { cue } from "./cue";
 import type { View } from "./types";
 
 /**
- * The opening: a cord to pull in the dark. `data-splash` on <html> is set before first paint (layout.tsx):
+ * The opening: a cat brings the light in. `data-splash` on <html> is set before first paint (layout.tsx):
  * "" waiting → "run" on stage → "out" the page's text comes in → removed.
  */
 export default function Opening() {
   const t = useUi();
-  const ref = useRef<HTMLCanvasElement>(null);
+  const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const html = document.documentElement;
-    const canvas = ref.current;
-    const g = canvas?.getContext("2d");
-    if (!canvas || !g || html.dataset.splash === undefined) return;
+    const host = hostRef.current;
+    if (!host || html.dataset.splash === undefined) return;
+
+    // A canvas of its own per run: a released WebGL context cannot be taken up again.
+    const canvas = document.createElement("canvas");
+    host.prepend(canvas);
+    let cat: CatRenderer;
+    try {
+      cat = new CatRenderer(canvas);
+    } catch {
+      canvas.remove();
+      delete html.dataset.splash;
+      return;
+    }
 
     let raf = 0;
     let last = 0;
     const view: View = {
-      g,
-      w: window.innerWidth,
-      h: window.innerHeight,
-      pointer: { x: 0, y: 0, down: false, seen: false },
+      w: canvas.clientWidth,
+      h: canvas.clientHeight,
+      pointer: { x: 0, y: 0, seen: false },
+      hush: () => void (host.dataset.hush = ""),
       open() {
         html.dataset.splash = "out";
         try {
@@ -35,16 +47,8 @@ export default function Opening() {
       },
       done: () => stop(),
     };
-    const resize = () => {
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      view.w = canvas.clientWidth;
-      view.h = canvas.clientHeight;
-      canvas.width = view.w * dpr;
-      canvas.height = view.h * dpr;
-      g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    resize();
-    const act = cordAct(view);
+    delete host.dataset.hush;
+    const act = catAct(view, cat);
     cue.active = true;
     cue.power = 0;
     cue.wake = { x: -1, strength: 0 };
@@ -56,34 +60,37 @@ export default function Opening() {
       if (cue.ready && html.dataset.splash === "") html.dataset.splash = "run";
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
-      g.clearRect(0, 0, view.w, view.h);
       act.frame(dt);
     };
     const onPointer = (e: PointerEvent) => {
       view.pointer.x = e.clientX;
       view.pointer.y = e.clientY;
       view.pointer.seen = true;
-      if (e.type === "pointerdown") {
-        view.pointer.down = true;
-        act.poke("press");
-      } else if (e.type !== "pointermove") view.pointer.down = false;
+      if (e.type === "pointerdown") act.hurry();
     };
-    const onKey = () => act.poke("key");
-    const onScroll = () => act.poke("scroll");
+    const onResize = () => {
+      view.w = canvas.clientWidth;
+      view.h = canvas.clientHeight;
+      cat.resize();
+    };
 
     const controller = new AbortController();
     const on = { signal: controller.signal, passive: true };
-    for (const type of ["pointermove", "pointerdown", "pointerup", "pointercancel"] as const) {
-      window.addEventListener(type, onPointer, on);
-    }
-    window.addEventListener("keydown", onKey, on);
-    window.addEventListener("wheel", onScroll, on);
-    window.addEventListener("resize", resize, on);
+    window.addEventListener("pointermove", onPointer, on);
+    window.addEventListener("pointerdown", onPointer, on);
+    window.addEventListener("keydown", act.hurry, on);
+    window.addEventListener("wheel", act.hurry, on);
+    window.addEventListener("resize", onResize, on);
     raf = requestAnimationFrame(frame);
 
+    let halted = false;
     function halt() {
+      if (halted) return;
+      halted = true;
       cancelAnimationFrame(raf);
       controller.abort();
+      cat.dispose();
+      canvas.remove();
       cue.active = false;
       cue.wake = { x: -1, strength: 0 };
     }
@@ -95,12 +102,11 @@ export default function Opening() {
   }, []);
 
   return (
-    <div className="opening" aria-hidden="true">
-      <canvas ref={ref} />
+    <div ref={hostRef} className="opening" aria-hidden="true">
       <p>
         {t.openingHello}
         <br />
-        <span>{t.openingPull}</span>
+        <span>{t.openingFollow}</span>
       </p>
     </div>
   );

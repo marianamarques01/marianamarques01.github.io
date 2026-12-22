@@ -128,7 +128,7 @@ button { cursor: pointer; color: inherit; font: inherit; }
 .panel__still { width: min(100%, 52rem); height: auto; }
 .panel--hero .panel__still { grid-column: 1 / -1; width: 100%; }
 
-/* —— Opening: a cord to pull in the dark —— */
+/* —— Opening: a cat brings the light in —— */
 [data-splash] :is(.site-head, .hero, .hero__side, .panel__still) { opacity: 0; }
 [data-splash="out"] :is(.site-head, .hero, .hero__side) { opacity: 1; transition: opacity 0.9s; }
 [data-splash="out"] :is(.site-head, .hero__side) { transition-delay: 0.2s; }
@@ -137,13 +137,15 @@ button { cursor: pointer; color: inherit; font: inherit; }
 [data-splash="out"] .opening { pointer-events: none; }
 .opening canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .opening p {
-  position: absolute; inset: calc(min(42svh, 420px) + 4.5rem) var(--pad) auto; text-align: center;
+  position: absolute; inset: 64svh var(--pad) auto; text-align: center;
   font-size: clamp(1.5rem, 2.6vw, 2.4rem); line-height: 1.3; font-weight: 500; letter-spacing: -0.015em;
-  opacity: 0; animation: opening-in 0.7s 0.5s forwards; transition: opacity 0.25s;
+  opacity: 0; animation: opening-in 0.7s 0.5s forwards;
 }
+.opening[data-hush] p { animation: opening-out 0.4s forwards; }
 .opening p span { color: #abb2bd; }
-[data-splash="out"] .opening p { animation: none; opacity: 0; }
+[data-splash="out"] .opening p { display: none; }
 @keyframes opening-in { to { opacity: 1; } }
+@keyframes opening-out { from { opacity: 1; } to { opacity: 0; } }
 
 /* —— Sections —— */
 .section { padding: clamp(5.5rem, 12vw, 10rem) var(--pad); }
@@ -216,6 +218,16 @@ button { cursor: pointer; color: inherit; font: inherit; }
 .intro__title { font-size: clamp(2.3rem, 5.3vw, 5.4rem); max-width: 15ch; }
 .intro__title > span { display: block; color: color-mix(in srgb, var(--ink) 48%, var(--bg)); }
 .intro__me { grid-column: 2; grid-row: 1 / span 2; }
+/* The cat from the opening, sitting in the empty room next to the photo: 1 --u is one cat unit, its paws rest level with the photo's edge. */
+.intro__photo { position: relative; }
+.cat--sit { --u: min(12.5vw, 12.5rem); right: calc(100% + 0.5rem); bottom: calc(var(--u) * -0.7); width: calc(var(--u) * 1.95); height: calc(var(--u) * 2.4); }
+.cat { position: absolute; z-index: 1; pointer-events: none; }
+.cat canvas {
+  display: block; width: 100%; height: 100%;
+  -webkit-mask: linear-gradient(#000 74%, transparent 98%), linear-gradient(90deg, transparent, #000 7%, #000 90%, transparent); -webkit-mask-composite: source-in;
+  mask: linear-gradient(#000 74%, transparent 98%) intersect, linear-gradient(90deg, transparent, #000 7%, #000 90%, transparent);
+}
+@media (max-width: 1150px) { .intro__text { max-width: 26rem; } }
 .intro__text .btn { margin-top: 1.9rem; }
 .intro__links { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.6rem; }
 .intro__links .btn { gap: 0.55rem; padding-inline: 0.6rem; }
@@ -251,9 +263,13 @@ button { cursor: pointer; color: inherit; font: inherit; }
 
 /* —— Contact —— */
 .contact { --bg: var(--room); --ink: var(--lit); --soft: #abb2bd; background: var(--bg); color: var(--ink); padding: clamp(5rem, 12vw, 10rem) var(--pad) var(--pad); }
+/* The line and the cat share one scale: it naps right beside the words, on their baseline. */
+.contact__word { position: relative; width: fit-content; font-size: clamp(2.9rem, 11.2vw, 11.5rem); }
+.cat--nap { --u: 0.95em; width: calc(var(--u) * 2.5); height: calc(var(--u) * 2); }
+.cat--nap { left: calc(100% + 0.15em); bottom: calc(0.33em - var(--u) * 0.85); }
 .contact__line {
   --x: 22%; --y: 45%;
-  display: inline-block; padding-block: 0.1em; font-size: clamp(2.9rem, 11.2vw, 11.5rem); line-height: 1.02;
+  display: inline-block; padding-block: 0.1em; line-height: 1.02;
   font-variation-settings: "wdth" 118; font-weight: 520; letter-spacing: -0.045em;
   background: radial-gradient(circle 30vw at var(--x) var(--y), #fff 0%, #dfe4ec 28%, #747b87 100%); background-clip: text; -webkit-background-clip: text; color: transparent;
 }
@@ -334,6 +350,9 @@ button { cursor: pointer; color: inherit; font: inherit; }
   .wall ul, .wall--big ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .intro { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .intro__me { grid-column: auto; grid-row: auto; }
+  .intro__text { max-width: none; }
+  .intro__photo { width: 13rem; }
+  .cat--sit { --u: min(5.6rem, 20vw); right: auto; left: 100%; bottom: calc(var(--u) * -0.1); }
   .portrait { max-width: 13rem; }
   .mains ul { justify-content: flex-start; gap: 0.5rem 1.6rem; }
   .kit__say { min-height: 0; max-width: none; }

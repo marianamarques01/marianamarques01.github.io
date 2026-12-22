@@ -4,6 +4,7 @@ import Link from "next/link";
 import ExperienceList from "@/components/about/ExperienceList";
 import BrandIcon, { type BrandName } from "@/components/home/BrandIcons";
 import Portrait from "@/components/home/Portrait";
+import RestingCat from "@/components/home/RestingCat";
 import { useContent, useUi } from "@/lib/language";
 
 const mainStacks: BrandName[] = ["React", "Next.js", "TypeScript", "Node.js", "LLM / RAG"];
@@ -22,7 +23,10 @@ export default function AboutSection() {
           {lit.length > 0 ? lit.join(" ") : dim}
         </h2>
         <div className="intro__me">
-          <Portrait />
+          <div className="intro__photo">
+            <RestingCat pose="sit" />
+            <Portrait />
+          </div>
           <div className="intro__links">
             <a className="btn" href={site.cv.href} download>{site.cv.label}</a>
             <a className="btn btn--quiet" href={site.github} target="_blank" rel="noreferrer">
