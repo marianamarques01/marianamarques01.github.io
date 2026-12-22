@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useSyncExternalStore, type ReactNode } from "react";
 import * as en from "@/data/content";
 import * as ptBR from "@/data/content.pt-BR";
+import { ui } from "@/data/ui";
 
 export type Language = "en" | "pt-BR";
 
@@ -75,4 +76,9 @@ export function useLanguage() {
 export function useContent() {
   const { language } = useLanguage();
   return dictionaries[language];
+}
+
+export function useUi() {
+  const { language } = useLanguage();
+  return ui[language];
 }

@@ -184,6 +184,22 @@ const projectTranslations: Record<Project["id"], ProjectTranslation> = {
     ],
     metricLabel: "",
   },
+  fazenda: {
+    role: "Produto, design e desenvolvimento full-stack",
+    thesis: "Um jogo de fazenda em 3D dentro do Broto, direto no navegador: cada sessão de estudo vira mana para plantar, construir e trazer a vila de volta à vida.",
+    description:
+      "Tudo começa com a primeira chuva depois de uma longa seca. A vila está vazia, e o aluno ajuda os moradores a voltar: planta, constrói e explora um vale com fazenda, floresta, nascente e a vila no fim da estrada.\n\nO jogo usa o mesmo plano de estudos da plataforma. O Broto, personagem que acompanha o aluno, sugere o que estudar, e cada sessão vira mana para gastar na fazenda. Nada se perde quando o aluno some uns dias: a planta espera.",
+    evidenceLabel: "Destaques",
+    evidence: [
+      "Mundo 3D em tempo real no navegador, sem instalar nada",
+      "Sugestões de estudo dentro do jogo, tiradas do plano do aluno e dos tópicos em que ele mais erra",
+      "Abertura animada, Capítulo 1: a chuva cai e o Broto nasce da terra seca",
+      "Criador de personagem com pele, cabelo, rosto, roupa e acessórios",
+      "Mapa do vale com nove lugares, da fazenda à vila e à nascente",
+      "Em acesso antecipado",
+    ],
+    metricLabel: "",
+  },
   "sws-prospeccao": {
     role: "Produto, desenvolvimento full-stack e deploy",
     thesis: "Inteligência comercial que lê fontes públicas oficiais todos os dias e transforma documentos soltos em oportunidades de venda para uma empresa de segurança e facilities.",
@@ -364,7 +380,7 @@ export const about = {
   meta: "002 / SOBRE MIM",
   heading: "Sobre mim",
   eyebrow: "Mariana Marques — Engenheira de Produto",
-  title: "Eu desenho a tela. Eu construo o que a torna verdadeira.",
+  title: "Da ideia ao produto no ar: penso,\u00a0desenho e construo.",
   paragraphs: [
     "Desenvolvedora full stack desde 2022, com experiência em aplicações web, integração com APIs e sistemas corporativos, da definição da solução à produção. Atuo na liderança da arquitetura e do desenvolvimento front-end, com contribuições no back-end.",
     "Experiência crescente em engenharia de IA aplicada — integração de LLMs via API, pipelines de RAG e arquiteturas orientadas a agentes — desenvolvida na construção da Broto, plataforma de aprendizagem adaptativa com IA. Atuação em ambientes ágeis, colaboração com designers e engenheiros backend, e experiência em produtos educacionais, industriais e corporativos.",
@@ -430,6 +446,8 @@ export const stacks = {
         "Prisma",
         "Supabase",
         "Docker",
+        "Kubernetes",
+        "RabbitMQ",
         "Git & GitHub",
         "GitHub Actions",
         "CI/CD",

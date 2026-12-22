@@ -140,6 +140,7 @@ export type Project = {
     | "avaliza"
     | "reppub"
     | "broto"
+    | "fazenda"
     | "spacesense"
     | "collectycard"
     | "superenge"
@@ -343,6 +344,66 @@ export const projects: { intro: string; items: Project[] } = {
         },
       ],
       url: "https://www.brotoenem.com.br",
+    },
+    {
+      id: "fazenda",
+      featured: true,
+      title: "Fazenda do Broto",
+      domain: "Game · EdTech · 3D",
+      year: "",
+      role: "Product, design, and full-stack development",
+      thesis: "A 3D farming game inside Broto, in the browser: every study session turns into mana to plant, build, and bring a village back to life.",
+      description:
+        "It starts with the first rain after a long drought. The village is empty, and the student helps its residents come back: planting, building, and exploring a valley with a farm, a forest, a spring, and the village at the end of the road.\n\nThe game runs on the same study plan as the platform. Broto, the character, suggests what to study next, and each session becomes mana to spend on the farm. Nothing is lost when the student is away for a few days: the plant waits.",
+      stack: ["Three.js", "TypeScript", "React", "glTF", "Vite"],
+      evidenceLabel: "Highlights",
+      evidence: [
+        "Real-time 3D world in the browser, with nothing to install",
+        "Study suggestions inside the game, drawn from the student's plan and weakest topics",
+        "Animated opening, Chapter 1: the rain falls and Broto sprouts from the dry ground",
+        "Character creator with skin, hair, face, clothes, and accessories",
+        "A valley map with nine places, from the farm to the village and the spring",
+        "In early access",
+      ],
+      shots: [
+        {
+          src: "/work/cut/fazenda.webp",
+          alt: "Fazenda do Broto on a laptop: a 3D farmhouse with a tiled roof, pink and yellow trees, a vegetable garden, and the player's character by the door.",
+          width: 1800,
+          height: 1009,
+          kind: "hero",
+          fit: "contain",
+        },
+        {
+          src: "/work/fazenda-estudar.webp",
+          alt: "Inside the farm, Broto suggests a 10-minute math session on functions, taken from the student's plan.",
+          width: 1600,
+          height: 1000,
+          kind: "detail",
+        },
+        {
+          src: "/work/fazenda-editor.webp",
+          alt: "Character creator with skin tones, eight hairstyles, and hair colors beside a 3D preview.",
+          width: 1600,
+          height: 1000,
+          kind: "detail",
+        },
+        {
+          src: "/work/fazenda-mapa.webp",
+          alt: "Map of the valley seen from above, with nine marked places including the farm, the bridge, the village square, and the spring.",
+          width: 1600,
+          height: 1000,
+          kind: "detail",
+        },
+      ],
+      video: {
+        src: "/work/fazenda-abertura.mp4",
+        poster: "/work/fazenda-abertura-poster.webp",
+        label: "Opening of Fazenda do Broto: an abandoned farm in the drought, a drop falls from a leaf, and Broto sprouts from the ground.",
+        width: 1280,
+        height: 720,
+      },
+      url: "https://www.brotoenem.com.br/estudantes",
     },
     {
       id: "sws-prospeccao",
@@ -791,7 +852,7 @@ export const about = {
   meta: "002 / ABOUT",
   heading: "About",
   eyebrow: "Mariana Marques — Product Engineer",
-  title: "I design the screen. I build what makes it true.",
+  title: "From idea to live product: I\u00a0imagine, design and build it.",
   paragraphs: [
     "Full-stack developer since 2022, working on web applications, API integrations, and enterprise systems from solution design to production. I lead frontend architecture and development, with contributions to the backend.",
     "Growing experience in applied AI engineering — LLM API integration, RAG pipelines, and agent-oriented architectures — developed while building Broto, an adaptive learning platform powered by AI. I work in agile environments with designers and backend engineers across educational, industrial, and corporate products.",
@@ -857,6 +918,8 @@ export const stacks = {
         "Prisma",
         "Supabase",
         "Docker",
+        "Kubernetes",
+        "RabbitMQ",
         "Git & GitHub",
         "GitHub Actions",
         "CI/CD",

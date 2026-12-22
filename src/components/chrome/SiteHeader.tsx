@@ -1,73 +1,53 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import ArrowUpRight from "@/components/ArrowUpRight";
+import { useEffect, useState } from "react";
 import LanguageToggle from "@/components/chrome/LanguageToggle";
 import ThemeToggle from "@/components/chrome/ThemeToggle";
-import { useContent } from "@/lib/language";
+import { useContent, useUi } from "@/lib/language";
 
 export default function SiteHeader() {
   const { nav, site } = useContent();
-  const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
-  const [hash, setHash] = useState("");
+  const t = useUi();
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname().replace(/(.)\/$/, "$1");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const syncHash = () => setHash(window.location.hash);
-    syncHash();
-    window.addEventListener("hashchange", syncHash);
-    return () => window.removeEventListener("hashchange", syncHash);
-  }, [pathname]);
-
-  function isCurrent(href: string) {
-    if (href.startsWith("/#")) {
-      return pathname === "/" && hash === href.slice(1);
-    }
-
-    const [path, fragment] = href.split("#");
-    if (fragment) {
-      return pathname === path && hash === `#${fragment}`;
-    }
-
-    return pathname === href && !hash;
-  }
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <nav className={`site-nav${scrolled ? " is-scrolled" : ""}`} aria-label="Site">
-      <Link href="/" className="wordmark">
-        {nav.wordmark}
-      </Link>
-
-      <ul className="nav-links">
-        {nav.links.map((link) => (
-          <li key={link.href}>
-            <Link href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
-              {link.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-
-      <div className="nav-end">
-        <div className="nav-theme">
-          <ThemeToggle />
-        </div>
-        <div className="nav-actions">
-          <LanguageToggle />
-          <a href={`mailto:${site.email}`} className="btn-cta btn-cta--icon" aria-label={nav.cta}>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-        </div>
+    <header className="site-head" data-open={open ? "" : undefined}>
+      <Link href="/" className="site-head__name">{site.name}</Link>
+      <nav id="site-menu" aria-label="Site">
+        <ul>
+          {nav.links.map((link) => (
+            <li key={link.href}>
+              <Link href={link.href} onClick={() => setOpen(false)} aria-current={pathname === link.href ? "page" : undefined}>
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div className="site-head__tools">
+        <ThemeToggle />
+        <LanguageToggle />
+        <a className="site-head__cv" href={site.cv.href} download>{site.cv.label}</a>
+        <button
+          type="button"
+          className="site-head__menu"
+          aria-expanded={open}
+          aria-controls="site-menu"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? t.close : t.menu}
+        </button>
       </div>
-    </nav>
+    </header>
   );
 }

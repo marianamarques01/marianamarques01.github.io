@@ -1,322 +1,208 @@
 "use client";
 
-import Image from "next/image";
-import { useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import Reveal from "@/components/Reveal";
+import { useEffect, useRef } from "react";
 import SiteHeader from "@/components/chrome/SiteHeader";
-import { useContent } from "@/lib/language";
-import { detailShots, heroShot } from "@/lib/projects";
-import type { Project, ProjectShot, ProjectVideo } from "@/data/content";
+import ContactSection from "@/components/home/ContactSection";
+import type { Project, ProjectVideo } from "@/data/content";
+import { useContent, useUi } from "@/lib/language";
+import { heroShot } from "@/lib/projects";
+import { glowCss, worldOf } from "@/lib/worlds";
 
-type WorkCopy = ReturnType<typeof useContent>["work"];
-type TabId = "featured" | "more";
+function CaseVideo({ video }: { video: ProjectVideo }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const t = useUi();
 
-const MORE_HASH = "mais";
-
-function CaseShots({
-  shots,
-  priority = false,
-}: {
-  shots: ProjectShot[];
-  priority?: boolean;
-}) {
-  if (shots.length === 0) return null;
-
-  const layout =
-    shots.length === 1 ? "single" : shots.length === 2 ? "duo" : "multi";
+  // Plays only while it is on screen, so an 11 MB file never loads for nothing.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let paused = false;
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !paused) el.play().catch(() => {});
+      else if (!entry.isIntersecting && !el.paused) el.pause();
+    }, { threshold: 0.3 });
+    const onClick = () => {
+      paused = !el.paused;
+      if (paused) el.pause();
+      else el.play().catch(() => {});
+    };
+    const button = el.parentElement!;
+    button.addEventListener("click", onClick);
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      button.removeEventListener("click", onClick);
+    };
+  }, []);
 
   return (
-    <div className={`case__shots case__shots--${layout}`}>
-      {shots.map((shot, index) => (
-        <figure key={shot.src} className="case-shot">
-          <Image
-            src={shot.src}
-            alt={shot.alt}
-            width={shot.width}
-            height={shot.height}
-            sizes="(min-width: 900px) 24vw, 50vw"
-            priority={priority && index === 0}
-          />
-        </figure>
-      ))}
+    <button type="button" className="case__video" aria-label={`${t.recording}. ${video.label}`}>
+      <video ref={ref} src={video.src} poster={video.poster} width={video.width} height={video.height} muted loop playsInline preload="none" />
+    </button>
+  );
+}
+
+function ProjectLinks({ project }: { project: Project }) {
+  const { work } = useContent();
+  const t = useUi();
+  if (!project.url && !project.repo) return null;
+  return (
+    <div className="actions">
+      {project.url && (
+        <a className="btn" href={project.url} target="_blank" rel="noreferrer">
+          {project.id === "miniconsole" ? work.videoLabel : work.visitLabel}
+          <span className="sr-only">: {project.title}</span>
+        </a>
+      )}
+      {project.repo && (
+        <a className="btn btn--quiet" href={project.repo} target="_blank" rel="noreferrer">
+          {t.source}
+          <span className="sr-only">: {project.title}</span>
+        </a>
+      )}
     </div>
   );
 }
 
-function CaseVideo({ video }: { video: ProjectVideo }) {
-  const reduced = useReducedMotion();
+function Case({ project, priority }: { project: Project; priority: boolean }) {
+  const { work } = useContent();
+  const world = worldOf(project.id)!;
+  const details = project.shots?.filter((s) => s.kind === "detail") ?? [];
 
   return (
-    <figure className="case-video" style={{ aspectRatio: `${video.width} / ${video.height}` }}>
-      <video
-        key={reduced ? "static" : "autoplay"}
-        src={video.src}
-        poster={video.poster}
-        width={video.width}
-        height={video.height}
-        aria-label={video.label}
-        muted
-        loop
-        playsInline
-        autoPlay={!reduced}
-        controls={!!reduced}
-        preload={reduced ? "none" : "metadata"}
-      />
-    </figure>
-  );
-}
+    <article
+      id={`project-${project.id}`}
+      className="case"
+      style={{ "--glow": glowCss(world) } as React.CSSProperties}
+    >
+      <h2 className="case__title">{project.title}</h2>
 
-function FeaturedCase({
-  project,
-  work,
-  priority = false,
-  index = 0,
-}: {
-  project: Project;
-  work: WorkCopy;
-  priority?: boolean;
-  index?: number;
-}) {
-  const shots = detailShots(project);
-  const evidenceList = (
-    <ul className="case__points">
-      {project.evidence.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
-  );
-
-  return (
-    <article id={`project-${project.id}`} className="case">
-      <Reveal delay={index * 100}>
-        <CaseShots shots={shots} priority={priority} />
-
-        <div className="case__grid">
-          <div className="case__main">
-            <p className="case__meta">
-              {[project.domain, project.year].filter(Boolean).join(" · ")}
-            </p>
-            <h2 className="case__title">{project.title}</h2>
-            <p className="case__lead">{project.thesis}</p>
-            {project.description.split("\n\n").map((paragraph) => (
-              <p key={paragraph} className="case__body">
-                {paragraph}
-              </p>
-            ))}
-
-            {project.video && <CaseVideo video={project.video} />}
-
-            {project.url && (
-              <a href={project.url} target="_blank" rel="noreferrer" className="dvd-more-link">
-                {project.id === "miniconsole" ? work.videoLabel : work.visitLabel} ↗
-              </a>
+      <div className="case__open">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="case__cut"
+          src={world.cut.src}
+          width={world.cut.width}
+          height={world.cut.height}
+          alt={heroShot(project)?.alt ?? ""}
+          loading={priority ? "eager" : "lazy"}
+        />
+        <div className="case__lead">
+          <p className="case__thesis">{project.thesis}</p>
+          <dl>
+            <dt>{work.roleLabel}</dt>
+            <dd>{project.role}</dd>
+            <dt>{work.stackLabel}</dt>
+            <dd>{project.stack.join(", ")}</dd>
+            {project.year && (
+              <>
+                <dt>{work.yearLabel}</dt>
+                <dd>{project.year}</dd>
+              </>
             )}
-
-            {!project.evidenceLabel && evidenceList}
-          </div>
-
-          <aside className="case__aside" aria-label={project.title}>
-            <dl className="case__facts">
-              {project.role && (
-                <div>
-                  <dt>{work.roleLabel}</dt>
-                  <dd>{project.role}</dd>
-                </div>
-              )}
-              {project.stack.length > 0 && (
-                <div>
-                  <dt>{work.stackLabel}</dt>
-                  <dd>{project.stack.join(", ")}</dd>
-                </div>
-              )}
-              {project.evidenceLabel && (
-                <div>
-                  <dt>{project.evidenceLabel}</dt>
-                  <dd>{evidenceList}</dd>
-                </div>
-              )}
-            </dl>
-
-            {project.metric && (
-              <p className="case__stat">
-                <span>{project.metric.value}</span>
-                {project.metric.label}
-              </p>
-            )}
-          </aside>
+          </dl>
+          <ProjectLinks project={project} />
         </div>
-      </Reveal>
-    </article>
-  );
-}
-
-function CompactProjectRow({ project, index }: { project: Project; index: number }) {
-  const shot = heroShot(project);
-
-  return (
-    <Reveal delay={index * 70} variant="scale">
-      <article id={`project-${project.id}`} className="compact-row">
-      <p className="compact-row-year">{project.year}</p>
-
-      <div className="compact-row-main">
-        <h3>{project.title}</h3>
-        <p className="compact-row-meta">{project.domain}</p>
-        <p className="compact-row-thesis">{project.thesis}</p>
       </div>
 
-      {shot && (
-        <figure className="compact-row__thumb">
-          <Image
-            src={shot.src}
-            alt={shot.alt}
-            width={shot.width}
-            height={shot.height}
-            sizes="7.5rem"
-            className="compact-row__thumb-img"
-          />
-        </figure>
+      <div className="case__text">
+        <div className="prose">
+          {project.description.split("\n\n").map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </div>
+        <div>
+          <h3 className="subtitle">{project.evidenceLabel}</h3>
+          <ul className="case__points">
+            {project.evidence.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {(project.video || details.length > 0) && (
+        <div className="case__shots">
+          {project.video && <CaseVideo video={project.video} />}
+          {details.map((shot) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={shot.src} src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" />
+          ))}
+        </div>
       )}
     </article>
-    </Reveal>
   );
 }
 
 export default function WorkArchive() {
-  const { projects, work, home } = useContent();
-  const visible = projects.items.filter((project) => !project.hidden);
-  const featured = visible.filter((project) => project.featured);
-  const compact = visible.filter((project) => !project.featured);
-  const [activeTab, setActiveTab] = useState<TabId>("featured");
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const compactIds = compact.map((project) => project.id).join(",");
+  const { projects, home } = useContent();
+  const t = useUi();
+  const visible = projects.items.filter((p) => !p.hidden);
+  const featured = visible.filter((p) => p.featured);
+  const others = visible.filter((p) => !p.featured);
 
-  const tabs: { id: TabId; label: string; count: number }[] = [
-    { id: "featured", label: work.tabFeatured, count: featured.length },
-    ...(compact.length > 0
-      ? [{ id: "more" as const, label: work.tabMore, count: compact.length }]
-      : []),
-  ];
-
-  // Deep links: #mais, or #project-<id> of a project that lives in the second tab.
+  // Fonts settle after the first paint and move the anchors: land on them again.
   useEffect(() => {
-    const syncFromHash = () => {
-      const hash = window.location.hash.slice(1);
-      if (!hash) return;
-      const inMore =
-        hash === MORE_HASH ||
-        compactIds.split(",").some((id) => `project-${id}` === hash);
-      setActiveTab(inMore ? "more" : "featured");
-      if (hash.startsWith("project-")) {
-        requestAnimationFrame(() =>
-          document.getElementById(hash)?.scrollIntoView({ block: "start" }),
-        );
-      }
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    let alive = true;
+    document.fonts.ready.then(() =>
+      requestAnimationFrame(() => {
+        if (alive) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+      }),
+    );
+    return () => {
+      alive = false;
     };
-    syncFromHash();
-    window.addEventListener("hashchange", syncFromHash);
-    return () => window.removeEventListener("hashchange", syncFromHash);
-  }, [compactIds]);
-
-  function selectTab(id: TabId) {
-    setActiveTab(id);
-    const url = id === "more" ? `#${MORE_HASH}` : window.location.pathname;
-    window.history.replaceState(null, "", url);
-  }
-
-  function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    const keys: Record<string, number> = {
-      ArrowRight: (index + 1) % tabs.length,
-      ArrowLeft: (index - 1 + tabs.length) % tabs.length,
-      Home: 0,
-      End: tabs.length - 1,
-    };
-    const next = keys[event.key];
-    if (next === undefined) return;
-    event.preventDefault();
-    selectTab(tabs[next].id);
-    tabRefs.current[next]?.focus();
-  }
+  }, []);
 
   return (
     <>
       <SiteHeader />
-      <main id="main" className="container work-page" tabIndex={-1}>
-        <header className="work-page-hero">
-          <Reveal variant="left">
-            <div className="work-page-hero__content">
-              <h1 className="work-page-title">{home.archiveLabel}</h1>
-              <p className="work-page-intro">{projects.intro}</p>
-            </div>
-          </Reveal>
-          <Reveal delay={120} variant="scale">
-            <figure className="work-page-hero__mark" aria-hidden="true">
-              <img src="/work/pinguim.gif" alt="" decoding="async" />
-            </figure>
-          </Reveal>
+      <main id="main" tabIndex={-1}>
+        <header className="section page-head">
+          <h1 className="title title--page">{home.workLabel}</h1>
+          <div className="page-head__row">
+            <p className="lead">{projects.intro}</p>
+            <ul className="jump">
+              {featured.map((p) => (
+                <li key={p.id}><a href={`#project-${p.id}`}>{p.title}</a></li>
+              ))}
+              <li><a href="#mais">{t.others}</a></li>
+            </ul>
+          </div>
         </header>
 
-        <div className="work-tabs" role="tablist" aria-label={work.tabsLabel}>
-          {tabs.map((tab, index) => (
-            <button
-              key={tab.id}
-              ref={(el) => {
-                tabRefs.current[index] = el;
-              }}
-              type="button"
-              role="tab"
-              id={`work-tab-${tab.id}`}
-              aria-controls={`work-panel-${tab.id}`}
-              aria-selected={activeTab === tab.id}
-              tabIndex={activeTab === tab.id ? 0 : -1}
-              className="work-tab"
-              onClick={() => selectTab(tab.id)}
-              onKeyDown={(event) => onTabKeyDown(event, index)}
-            >
-              <span>{tab.label}</span>
-              <span className="work-tab__count">{String(tab.count).padStart(2, "0")}</span>
-            </button>
-          ))}
-        </div>
+        {featured.map((p, i) => (
+          <Case key={p.id} project={p} priority={i === 0} />
+        ))}
 
-        <section
-          className="case-list"
-          role="tabpanel"
-          id="work-panel-featured"
-          aria-labelledby="work-tab-featured"
-          hidden={activeTab !== "featured"}
-        >
-          {activeTab === "featured" &&
-            featured.map((project, index) => (
-              <FeaturedCase
-                key={project.id}
-                project={project}
-                work={work}
-                priority={index === 0}
-                index={index}
-              />
-            ))}
+        <section id="mais" className="section" aria-labelledby="others-title">
+          <h2 id="others-title" className="title">{t.others}</h2>
+          <div className="others">
+            {others.map((p) => {
+              const shot = heroShot(p);
+              return (
+                <article key={p.id} id={`project-${p.id}`} className="other">
+                  {shot && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" />
+                  )}
+                  <h3>{p.title}</h3>
+                  <p>{p.thesis}</p>
+                  <p className="other__meta">
+                    {[p.role, p.year].filter(Boolean).join(", ")}
+                    {p.stack.length > 0 && <br />}
+                    {p.stack.join(", ")}
+                  </p>
+                  <ProjectLinks project={p} />
+                </article>
+              );
+            })}
+          </div>
         </section>
-
-        {compact.length > 0 && (
-          <section
-            className="compact-section"
-            role="tabpanel"
-            id="work-panel-more"
-            aria-labelledby="work-tab-more"
-            hidden={activeTab !== "more"}
-          >
-            <p className="compact-section-kicker">{work.landingKicker}</p>
-            {activeTab === "more" && (
-              <div className="compact-list">
-                {compact.map((project, index) => (
-                  <CompactProjectRow key={project.id} project={project} index={index} />
-                ))}
-              </div>
-            )}
-          </section>
-        )}
       </main>
+      <ContactSection />
     </>
   );
 }

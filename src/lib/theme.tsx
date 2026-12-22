@@ -14,7 +14,7 @@ export type Theme = "light" | "dark";
 const STORAGE_KEY = "portfolio-theme";
 
 const listeners = new Set<() => void>();
-let current: Theme = "light";
+let current: Theme = "dark";
 let didReadStore = false;
 
 function emit() {
@@ -22,10 +22,10 @@ function emit() {
 }
 
 function getPreferredTheme(): Theme {
-  if (typeof window === "undefined") return "light";
+  if (typeof window === "undefined") return "dark";
   const stored = window.localStorage.getItem(STORAGE_KEY);
   if (stored === "light" || stored === "dark") return stored;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return "dark";
 }
 
 function applyTheme(theme: Theme) {
@@ -52,7 +52,7 @@ function getSnapshot(): Theme {
 }
 
 function getServerSnapshot(): Theme {
-  return "light";
+  return "dark";
 }
 
 type ThemeContextValue = {
