@@ -8,7 +8,7 @@ import { clamp, smooth } from "@/components/opening/types";
 /** `tall` is the canvas height in cat units and matches .cat--sit / .cat--nap in globals.css; `x`, `y` place the anchor in it. */
 const poses = {
   sit: { azimuth: 0.78, tall: 2.4, x: 0.64, y: 0.6 },
-  nap: { azimuth: 0.5, tall: 2, x: 0.46, y: 1.15 },
+  nap: { azimuth: 0.5, tall: 2, x: 0.371, y: 1.15 },
 };
 
 /**

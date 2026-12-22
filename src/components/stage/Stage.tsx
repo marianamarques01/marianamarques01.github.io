@@ -62,6 +62,8 @@ export default function Stage() {
     if (!root || !canvas || still) return;
     const html = document.documentElement;
     const view = root.querySelector<HTMLElement>(".stage__view")!;
+    const heroText = root.querySelector<HTMLElement>(".hero")!;
+    const heroSide = root.querySelector<HTMLElement>(".hero__side")!;
     const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-panel]"));
     const ticks = Array.from(root.querySelectorAll<HTMLElement>("[data-tick]"));
 
@@ -78,6 +80,8 @@ export default function Stage() {
     let visible = true;
     let vw = 1;
     let vh = 1;
+    let textEnd = 0;
+    let floor = 0.8;
     let q = -1;
     let prev = 0;
     let bornAt = 0;
@@ -88,6 +92,8 @@ export default function Stage() {
     const layout = () => {
       vw = view.clientWidth;
       vh = view.clientHeight;
+      textEnd = heroText.offsetTop + heroText.offsetHeight;
+      floor = Math.min(0.8, (heroSide.offsetTop - 8) / vh);
       room.resize();
     };
 
@@ -98,9 +104,11 @@ export default function Stage() {
       let x: number;
       let bottom: number;
       if (i === 0) {
-        w = tall ? vw * 2.1 : Math.min(vw * 0.98, (vh * 0.56 * c.width) / c.height);
+        // On a phone the products fill the width, but never sit behind the text above or below.
+        const room = ((vh * floor - textEnd - 16) * c.width) / c.height;
+        w = tall ? clamp(room, vw * 0.98, vw * 2.1) : Math.min(vw * 0.98, (vh * 0.56 * c.width) / c.height);
         x = tall ? 0.52 : 0.5;
-        bottom = tall ? 0.8 : 0.9;
+        bottom = tall ? floor : 0.9;
       } else {
         w = Math.min(vw * (tall ? 0.92 : 0.57), (vh * (tall ? 0.4 : 0.68) * c.width) / c.height);
         x = tall ? 0.5 : 0.66;
@@ -212,6 +220,8 @@ export default function Stage() {
     raf = requestAnimationFrame(frame);
     const ro = new ResizeObserver(layout);
     ro.observe(view);
+    ro.observe(heroText);
+    ro.observe(heroSide);
     window.addEventListener("pointermove", onMove, { passive: true });
     canvas.addEventListener("webglcontextlost", onLost);
     return () => {

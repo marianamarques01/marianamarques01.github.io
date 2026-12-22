@@ -243,6 +243,7 @@ button { cursor: pointer; color: inherit; font: inherit; }
 .mains ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 2rem; margin-top: 0.7rem; }
 .mains li { display: flex; align-items: center; gap: 0.45em; font-size: clamp(1.4rem, 2.35vw, 2.5rem); line-height: 1.2; white-space: nowrap; font-variation-settings: "wdth" 112; font-weight: 520; letter-spacing: -0.025em; }
 
+.about { overflow-x: clip; }
 .about__intro { display: grid; grid-template-columns: 1fr 1.7fr; gap: 2rem 4rem; margin: clamp(2.5rem, 5vw, 5rem) 0; }
 .about__intro .btn { margin-top: 1.8rem; }
 .prose .btn:not(.btn--quiet) { color: var(--bg); }
@@ -262,10 +263,10 @@ button { cursor: pointer; color: inherit; font: inherit; }
 .job__shift { max-width: 62ch; padding-bottom: 1.8rem; color: var(--soft); }
 
 /* —— Contact —— */
-.contact { --bg: var(--room); --ink: var(--lit); --soft: #abb2bd; background: var(--bg); color: var(--ink); padding: clamp(5rem, 12vw, 10rem) var(--pad) var(--pad); }
+.contact { --bg: var(--room); --ink: var(--lit); --soft: #abb2bd; background: var(--bg); color: var(--ink); padding: clamp(5rem, 12vw, 10rem) var(--pad) var(--pad); overflow-x: clip; }
 /* The line and the cat share one scale: it naps right beside the words, on their baseline. */
 .contact__word { position: relative; width: fit-content; font-size: clamp(2.9rem, 11.2vw, 11.5rem); }
-.cat--nap { --u: 0.95em; width: calc(var(--u) * 2.5); height: calc(var(--u) * 2); }
+.cat--nap { --u: 0.95em; width: calc(var(--u) * 3.1); height: calc(var(--u) * 2); }
 .cat--nap { left: calc(100% + 0.15em); bottom: calc(0.33em - var(--u) * 0.85); }
 .contact__line {
   --x: 22%; --y: 45%;

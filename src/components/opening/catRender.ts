@@ -332,7 +332,8 @@ export class CatRenderer {
     const x = pose.x * k;
     const y = this.canvas.height - pose.y * k;
     // Only the pixels the cat can touch. Before it is seen, that is just the eyes.
-    const [l, r, b, t] = pose.seen > 0.01 ? [2.6, 1.6, 2.3, 1.2] : [0.3, 0.3, 0.2, 0.2];
+    const seen = pose.seen > 0.01 ? pose.seen : 0;
+    const [l, r, b, t] = seen ? [2.6, 1.6, 2.3, 1.2] : [0.3, 0.3, 0.2, 0.2];
     gl.enable(gl.SCISSOR_TEST);
     gl.scissor(Math.floor(x - l * unit), Math.floor(y - b * unit), Math.ceil((l + r) * unit), Math.ceil((b + t) * unit));
 
@@ -357,7 +358,7 @@ export class CatRenderer {
     gl.uniform2f(u.gaze, pose.gaze.x, pose.gaze.y);
     gl.uniform1f(u.lid, pose.lid);
     gl.uniform1f(u.pupil, pose.pupil);
-    gl.uniform1f(u.seen, pose.seen);
+    gl.uniform1f(u.seen, seen);
     gl.uniform1f(u.lamp, pose.lamp);
     gl.uniform1f(u.t, pose.time);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
