@@ -305,6 +305,47 @@ button { cursor: pointer; color: inherit; font: inherit; }
 .case__shots img, .case__video video { display: block; width: 100%; height: auto; border-radius: 6px; }
 .case__video { grid-column: 1 / -1; display: block; }
 
+/* —— An engineering story inside a case —— */
+.deep { margin-top: clamp(4.5rem, 9vw, 8.5rem); padding-top: clamp(2.5rem, 5vw, 4.5rem); border-top: 1px solid #262a32; }
+.deep__title { max-width: 20ch; }
+.deep__why { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
+.deep__why p { margin-top: 0.6rem; max-width: 62ch; color: var(--soft); text-wrap: pretty; }
+.deep dl { margin: 0; }
+.deep dd { margin: 0; }
+.deep__row { display: grid; grid-template-columns: 1fr 1.7fr; gap: 1.2rem 4rem; margin-top: clamp(3rem, 6vw, 5.5rem); }
+.deep__note { margin-top: 0.4rem; max-width: 26ch; color: var(--soft); }
+.deep__stack { max-width: 62ch; color: var(--soft); }
+.deep__decisions > div { display: grid; grid-template-columns: 1fr 1.5fr; gap: 0.2rem 2rem; padding-block: 1rem; border-top: 1px solid #262a32; }
+.deep__decisions > div:first-child { padding-top: 0; border-top: 0; }
+
+/* The line is the path; a light runs along it, quick in the request, slower in the background. */
+.flow { position: relative; display: grid; grid-template-columns: 2fr 4fr; margin-top: clamp(3.5rem, 7vw, 6rem); }
+.flow__when { padding-bottom: 1.4rem; color: var(--soft); }
+.flow ol { position: relative; display: grid; grid-template-columns: repeat(var(--steps), minmax(0, 1fr)); }
+.flow li { position: relative; padding: 1.7rem 1.4rem 0 0; }
+.flow li::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 1px; background: #4a515d; }
+.flow__lane:last-child li:last-child::before { display: none; }
+.flow li::after { content: ""; position: absolute; left: 0; top: -0.3rem; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--ink); box-shadow: 0 0 1.4rem 0.35rem var(--glow); }
+.flow strong { display: block; font-size: clamp(1.15rem, 1.5vw, 1.45rem); line-height: 1.2; font-variation-settings: "wdth" 112; font-weight: 560; letter-spacing: -0.015em; }
+.flow li p { margin-top: 0.5rem; color: var(--soft); font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
+.flow ol::after { content: ""; position: absolute; z-index: 1; left: 0; top: -1px; width: 5rem; height: 3px; opacity: 0; background: linear-gradient(90deg, transparent, #fff); animation: flow-request 6s linear infinite; }
+.flow__lane:last-child ol::after { animation-name: flow-background; }
+@keyframes flow-request { 0% { left: 0; opacity: 0; } 3% { opacity: 1; } 15% { left: calc(100% - 5rem); opacity: 1; } 16%, 100% { left: calc(100% - 5rem); opacity: 0; } }
+@keyframes flow-background { 0%, 15% { left: 0; opacity: 0; } 18% { opacity: 1; } 78% { left: calc(100% - 100% / var(--steps) - 5rem); opacity: 1; } 82%, 100% { left: calc(100% - 100% / var(--steps) - 5rem); opacity: 0; } }
+
+.gauge + .gauge { margin-top: 2.2rem; }
+.gauge h5 { font-weight: 600; }
+.gauge dl { margin-top: 0.6rem; display: grid; gap: 0.35rem; }
+.gauge dl > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: center; }
+.gauge dt { font-weight: 400; color: var(--soft); }
+.gauge dd { display: flex; align-items: center; gap: 0.8rem; white-space: nowrap; color: var(--ink); }
+/* 6.5rem stays free at the end of the longest bar for its value */
+.gauge dd::before { content: ""; flex: none; width: calc((100% - 6.5rem) * var(--share)); height: 0.7rem; border-radius: 0 4px 4px 0; background: #6b7280; }
+.gauge dl > div:last-child dd { font-weight: 600; }
+.gauge dl > div:last-child dd::before { background: color-mix(in srgb, var(--glow) 75%, #fff); }
+.gauge ~ .case__points { margin-top: 2.6rem; }
+@media (forced-colors: active) { .gauge dd::before { forced-color-adjust: none; background: CanvasText; } }
+
 .others { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 4rem 2rem; margin-top: 3rem; }
 .other img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 6px; margin-bottom: 1.2rem; }
 .other h3 { font-size: 1.45rem; margin-bottom: 0.5rem; }
@@ -360,7 +401,15 @@ button { cursor: pointer; color: inherit; font: inherit; }
   .kit__techs { gap: 0 1.2rem; }
   .fit__head, .kit__head, .kit__row, .about__intro, .job button, .job__body > div, .contact__grid, .page-head__row, .case__open, .case__text,
   .practice__steps, .stack-table > div, .study { grid-template-columns: minmax(0, 1fr); }
+  .deep__why, .deep__row, .deep__decisions > div, .flow { grid-template-columns: minmax(0, 1fr); }
   .job__role { padding-bottom: 0; }
+  .flow ol { grid-template-columns: minmax(0, 1fr); }
+  .flow li { padding: 0 0 1.8rem 1.8rem; }
+  .flow li::before { left: 0.3rem; top: 0.4rem; width: 1px; height: 100%; }
+  .flow li::after { top: 0.4rem; }
+  .flow__when { padding: 0 0 1.1rem 1.8rem; position: relative; }
+  .flow__lane + .flow__lane .flow__when::before { content: ""; position: absolute; left: 0.3rem; top: 0; width: 1px; height: calc(100% + 0.4rem); background: #4a515d; }
+  .flow ol::after { display: none; }
   .lamp__hits { font-size: 0.85rem; }
   .fit__foot { font-size: 1rem; }
 }

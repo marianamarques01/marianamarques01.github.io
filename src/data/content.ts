@@ -5,6 +5,8 @@
  * position → practice → evidence → stacks → invitation.
  */
 
+import { essayGradingEn, type DeepDive } from "./essay-grading";
+
 export const site = {
   name: "Mariana Marques",
   role: "Product Engineer · Full-stack",
@@ -169,6 +171,8 @@ export type Project = {
   shots?: ProjectShot[];
   /** screen recording shown above the shots in the case */
   video?: ProjectVideo;
+  /** engineering story told at the end of the case */
+  deep?: DeepDive;
   url?: string;
   repo?: string;
   featured?: boolean;
@@ -343,6 +347,7 @@ export const projects: { intro: string; items: Project[] } = {
           kind: "detail",
         },
       ],
+      deep: essayGradingEn,
       url: "https://www.brotoenem.com.br",
     },
     {
@@ -920,6 +925,9 @@ export const stacks = {
         "Docker",
         "Kubernetes",
         "RabbitMQ",
+        "Redis",
+        "Prometheus",
+        "Grafana",
         "Git & GitHub",
         "GitHub Actions",
         "CI/CD",

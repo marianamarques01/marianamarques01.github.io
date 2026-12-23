@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import CaseDeepDive from "@/components/archive/CaseDeepDive";
 import SiteHeader from "@/components/chrome/SiteHeader";
 import ContactSection from "@/components/home/ContactSection";
 import type { Project, ProjectVideo } from "@/data/content";
@@ -53,6 +54,9 @@ function ProjectLinks({ project }: { project: Project }) {
           {project.id === "miniconsole" ? work.videoLabel : work.visitLabel}
           <span className="sr-only">: {project.title}</span>
         </a>
+      )}
+      {project.deep && (
+        <a className="btn btn--quiet" href={`#${project.deep.id}`}>{project.deep.link}</a>
       )}
       {project.repo && (
         <a className="btn btn--quiet" href={project.repo} target="_blank" rel="noreferrer">
@@ -130,6 +134,8 @@ function Case({ project, priority }: { project: Project; priority: boolean }) {
           ))}
         </div>
       )}
+
+      {project.deep && <CaseDeepDive deep={project.deep} />}
     </article>
   );
 }

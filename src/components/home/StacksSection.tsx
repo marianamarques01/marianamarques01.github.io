@@ -20,8 +20,8 @@ const groups: { id: GroupId; techs: string[]; also: string[] }[] = [
   },
   {
     id: "data",
-    techs: ["PostgreSQL", "Supabase", "Prisma", "Docker", "GitHub Actions", "Sentry", "Vercel"],
-    also: ["RabbitMQ", "Kubernetes", "MySQL", "MongoDB", "Jest", "Playwright", "Vitest"],
+    techs: ["PostgreSQL", "Supabase", "Prisma", "RabbitMQ", "Redis", "Docker", "GitHub Actions", "Sentry", "Vercel"],
+    also: ["Kubernetes", "MySQL", "MongoDB", "Jest", "Playwright", "Vitest"],
   },
   { id: "ai", techs: ["OpenAI", "Claude API", "RAG"], also: ["AWS Bedrock", "Embeddings"] },
 ];
@@ -43,7 +43,9 @@ export default function StacksSection() {
   const [active, setActive] = useState<string | null>(null);
 
   const usedIn = (tech: string) => [
-    ...projects.items.filter((p) => !p.hidden && p.stack.includes(alias[tech] ?? tech)).map((p) => p.title),
+    ...projects.items
+      .filter((p) => !p.hidden && [...p.stack, ...(p.deep?.stack ?? [])].includes(alias[tech] ?? tech))
+      .map((p) => p.title),
     ...(onTheJob[tech] ?? []),
   ];
 

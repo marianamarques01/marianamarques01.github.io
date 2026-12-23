@@ -7,6 +7,7 @@
  * fields (shots, stack, urls, metric values).
  */
 import { projects as baseProjects, type Project } from "./content";
+import { essayGradingPt, type DeepDive } from "./essay-grading";
 
 export const site = {
   name: "Mariana Marques",
@@ -107,6 +108,7 @@ type ProjectTranslation = {
   evidenceLabel?: string;
   evidence: string[];
   metricLabel: string;
+  deep?: DeepDive;
 };
 
 const projectTranslations: Record<Project["id"], ProjectTranslation> = {
@@ -183,6 +185,7 @@ const projectTranslations: Record<Project["id"], ProjectTranslation> = {
       "TypeScript strict, Vitest e Deno test, CI, Sentry em produção e HTML de questões sanitizado com DOMPurify",
     ],
     metricLabel: "",
+    deep: essayGradingPt,
   },
   fazenda: {
     role: "Produto, design e desenvolvimento full-stack",
@@ -371,6 +374,7 @@ export const projects: { intro: string; items: Project[] } = {
       description: t.description,
       evidenceLabel: project.evidenceLabel ? t.evidenceLabel : undefined,
       evidence: t.evidence,
+      deep: t.deep,
       metric: project.metric ? { ...project.metric, label: t.metricLabel } : undefined,
     };
   }),
@@ -448,6 +452,9 @@ export const stacks = {
         "Docker",
         "Kubernetes",
         "RabbitMQ",
+        "Redis",
+        "Prometheus",
+        "Grafana",
         "Git & GitHub",
         "GitHub Actions",
         "CI/CD",
